@@ -1,0 +1,357 @@
+% !TeX program = pdflatex
+% Arquivo autônomo. Compile duas vezes com pdflatex ou use latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.97]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=23mm,right=23mm,
+ headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,booktabs,array,enumitem,fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{142F43}
+\definecolor{ink}{HTML}{1E3340}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{rust}{HTML}{A04625}
+\definecolor{muted}{HTML}{4B6574}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulegray}{HTML}{C2D3D7}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Equilíbrios do jogo de expansão e manutenção | Solução do PLP de 2026},
+ pdfsubject={Jogo dinâmico de informação incompleta e equilíbrio sequencial},
+ pdflang={pt-BR}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\small FINANÇAS PÚBLICAS\quad\textcolor{muted}{/}\quad PLP DE 2026}
+\fancyhead[R]{\sffamily\small\color{muted}Teoria dos jogos\enspace\textcolor{rust}{\textbullet}\enspace\itshape\campo}
+\fancyfoot[L]{\sffamily\small\color{muted}Sustentabilidade fiscal-operacional}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage\enspace\textcolor{muted}{/ \pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}\vskip 4pt}
+\newcommand{\campo}{Resultados}
+\newcommand{\pag}[3]{\clearpage\renewcommand{\campo}{#2}%
+ \pdfbookmark[1]{#3}{pag#1}%
+ {\sffamily\bfseries\color{rust}\large #1\quad}{\sffamily\bfseries\color{navy}\fontsize{22}{25}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{teal}\fontsize{14}{16}\selectfont #1\par}\nopagebreak\vspace{-3pt}}
+\newcommand{\lead}[1]{{\sffamily\fontsize{13.2}{16.6}\selectfont\color{navy}#1\par}}
+\newcommand{\bld}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\nota}[2]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}%
+ {\sffamily\bfseries\color{teal}#1}\quad #2}}\par\endgroup}
+\newcommand{\cab}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.22}\arrayrulecolor{rulegray}\setlength{\tabcolsep}{5pt}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\vazio}{\varnothing}
+\newcommand{\custo}{\mathcal K}
+\newcommand{\Ltot}{L^{\rm tot}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.1pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{nosep,topsep=3pt,leftmargin=15pt,itemsep=4pt,label=\textcolor{teal}{\small\textbullet}}
+\linespread{1.052}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\newcommand{\va}{\varnothing}
+\newcommand{\dc}{d_{00}}
+\newcommand{\yc}{y_{00}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Base}{W_{\rm ref}}
+\newcommand{\pN}{p_N^*}
+\newcommand{\pF}{p_F^*}
+\newcommand{\esp}{\addlinespace[4pt]}
+\pdfbookmark[1]{Solução e resultados}{inicio}
+{\sffamily\color{rust}\bfseries SOLUÇÃO DO JOGO\quad / \quad INSTÂNCIA NUMÉRICA\par}
+{\sffamily\bfseries\fontsize{27}{30}\selectfont\color{navy}Quando a expansão é aprovada?\par}
+\vspace{4pt}
+\lead{Na referência, todos os equilíbrios terminam sem expansão. Com o PLP, há três possibilidades para a taxa de aprovação, conforme a estratégia dos participantes.}
+
+\begin{center}
+\begin{tikzpicture}[x=.405cm,y=.73cm]
+\foreach \p in {0,5,10,15,20,25}{
+  \draw[rulegray,thin] (\p,-.35)--(\p,3.38);
+  \node[below=2pt,text=muted,font=\sffamily\small] at (\p,-.38) {\p\%};}
+\foreach \y/\t in {3/Referência,2/PLP · Retirada,1/PLP · Pedido $N$,0/PLP · Estudo $F_L$}
+  \node[anchor=east,font=\sffamily\bfseries,text=navy] at (-.48,\y) {\t};
+\foreach \y in {3,2}{
+ \fill[muted] (0,\y) circle (2.4pt);
+ \node[anchor=west,font=\sffamily\small,text=muted] at (.38,\y) {0\%};}
+\fill[teal] (0,.80) rectangle (3.8212,1.20);
+\node[anchor=west,font=\sffamily\bfseries\small,text=teal] at (4.05,1) {3,82\%};
+\fill[teal] (0,-.20) rectangle (20.2525,.20);
+\fill[rust] (20.2525,-.20) rectangle (20.8467,.20);
+\node[anchor=west,font=\sffamily\bfseries\small,text=teal] at (21.05,0) {20,25 a 20,85\%};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Probabilidades sobre todos os objetos candidatos, inclusive os retirados. O trecho em laranja indica a variação causada pelo desempate orçamentário do segundo ano.\par}
+
+\subt{O que explica a diferença}
+O proponente conhece o custo previsto. Na referência, apresentar o projeto é gratuito. Se o pedido tivesse alguma chance de aprovação, os dois tipos o apresentariam. A instância orçamentária, diante de uma chance de 50\% de custo alto, preferiria rejeitar.
+
+Com o PLP, instruir um pedido custa recursos, inclusive quando ele é recusado. Em dois grupos de equilíbrios, todos os proponentes de custo baixo enviam a mesma mensagem e apenas parte dos de custo alto os imita. A composição dos pedidos torna a instância orçamentária indiferente entre aprovar e rejeitar. Essa indiferença permite aprovação parcial.
+
+\subt{Efeito sobre a prestação de serviços e o bem-estar}
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\cab{Resultado} & \cab{Serviço adicional} & \cab{Passivo final} & \cab{Variação de bem-estar}\\\midrule
+Referência ou retirada & $0$ & $0$ & $0$\\
+Pedido de não relevância $N$ & $0{,}0302$ & $0{,}0468$ & $-0{,}0941$\\
+Estudo de custo baixo $F_L$ & $0{,}1680$ a $0{,}1871$ & $0{,}1903$ a $0{,}1959$ & $-0{,}0891$ a $-0{,}0163$\\
+\bottomrule
+\end{tabular*}\par}
+Os projetos aprovados geram ganho social médio nas duas famílias com expansão. O custo de instruir todos os pedidos, inclusive os recusados, supera esse ganho agregado. A dotação inicial e a execução no ativo existente valem 3 em todos os equilíbrios.
+
+\nota{Alcance}{A solução usa os parâmetros fictícios do Apêndice A da formalização. Os resultados medem incentivos dentro do jogo. Não permitem estimar o impacto real da proposta. A página 7 mostra uma mudança de parâmetro que inverte o sinal do efeito.}
+
+\vfill
+{\small\raggedright\bld{Arquivos de apoio}\quad Modelo de origem em \texttt{PLP\_formalizacao\_teoria\_dos\_jogos.tex}. Para reproduzir os cálculos com aritmética racional, execute \texttt{python3 verificar\_solucao\_plp.py}.\par}
+
+\pag{02}{Método}{Dados e método de cálculo}
+\lead{A indução retroativa começa pela execução e retorna à mensagem inicial. Na entrada, resolvemos em conjunto as crenças e as chances de aprovação.}
+
+\subt{Instância resolvida}
+O proponente $P$ conhece o perfil $\theta\in\{L,H\}$, com $\Prob(H)=1/2$. O sinal inicial é constante. $O$ decide a aprovação $x$ e as dotações. $G$ executa o orçamento. $C$ decide a apuração $a$ após o primeiro ano. Não há emergência, dispensa ou simplificação. Apenas $L$ tem fundamento para pedir o afastamento da presunção de relevância.
+
+{\tabsetup
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}Y@{}}
+\toprule
+\cab{Etapa} & \cab{Ações e restrições}\\\midrule
+\bld{Proposta} & A retirada $\va$ é gratuita. Na referência, $B$ também é gratuito. No PLP, o pedido de não relevância $N$ custa $0{,}2$. Um estudo que declara custo baixo ($F_L$) ou alto ($F_H$) custa $0{,}5$.\\\esp
+\bld{Ano 0} & Dos 6 disponíveis, 1 atende projetos em andamento e $2x$ financiam a expansão. $\dc\in\{1,2,3\}$. Com aprovação, o mínimo é 2 na referência e 3 no PLP. $G$ escolhe $\yc=0$ ou $\dc$.\\\esp
+\bld{Anos 1 e 2} & O orçamento é 4. Com expansão, $O$ escolhe $A=(2,2)$ ou $D=(1,3)$. Sem ela, vale $(2,0)$. $G$ pode cortar uma unidade da execução máxima da expansão ou, se ela não existir, do ativo antigo.\\\esp
+\bld{Anos 3 e 4} & Dotações $(2,2x)$ e execução máxima. Mantém-se o custo do passivo terminal.\\
+\bottomrule
+\end{tabularx}\par}
+\subt{Como se avalia cada trajetória}
+Em cada ativo, a operação custa 1. A manutenção da rede existente custa 2 no ano zero e 1 depois. Para a expansão, custa 1 em $L$ e 2 em $H$, com choque equiprovável de $-1$ ou $+1$ apenas no ano 1. Os passivos começam em zero. Para cada ativo, dados estoque $l$, manutenção $m$ e dotação $d$, a execução máxima $w$, o novo estoque $l'$ e o serviço $q$ são
+\[
+ w=\min(d,1+m+l),\qquad l'=l+m-[y-1]_+,\qquad
+ q=\ind\{y\ge1\}[1-l'/4]_+ .
+\]
+Sejam $Q_t=5q_{0t}+4q_{1t}$, $S_0=5-2x-\yc$, $S_t=4-\sum_j y_{jt}$ para $t\ge1$ e $L^*$ o passivo total final. O serviço da expansão vale zero quando ausente. Usamos
+\[
+ \mathcal B(d)=\sum_{t=0}^4d^t(Q_t+S_t)-2d^4L^*,\qquad
+ W=\mathcal B(0{,}95)-\kappa_r-0{,}57a .
+\]
+Para $P,O,G$, antes da instrução e das perdas por apuração, a utilidade é
+\[
+ U_i^b=\omega_i\mathcal B(\delta_i)+\beta_i x+
+ \gamma_i\sum_{t=0}^4\delta_i^t S_t-\rho_i\sum_{t=1}^4\delta_i^t R_t .
+\]
+$R_t=1-q_{1t}$ para estudo aprovado e zero nos demais casos. Os vetores $(\delta_i,\omega_i,\beta_i,\gamma_i,\rho_i)$ são $(0{,}7;0{,}2;4;0;0{,}5)$, $(0{,}9;1;1;0{,}2;1)$ e $(0{,}85;0{,}6;0;0{,}8;1)$, respectivamente.
+
+Denote por $v_N$ a classificação indevida aprovada e por $v_Z$ a distorção em estudo aprovado, ambas binárias. As utilidades finais são
+\[
+ \begin{aligned}
+ U_P&=U_P^b-\kappa_r-0{,}7a(3v_N+2v_Z),&
+ U_O&=U_O^b-0{,}9a v_N,\\
+ U_C&=0{,}2\mathcal B(0{,}95)+0{,}95a(3v_N+2v_Z-0{,}6),&
+ U_G&=U_G^b.
+ \end{aligned}
+\]
+
+\pag{03}{Indução retroativa}{Execução e controle}
+\lead{As necessidades da expansão revelam o tipo no primeiro ano. O controle só recebe informação suficiente para fazer essa inferência quando há uma linha publicada sobre a expansão.}
+
+\subt{Identificação do tipo}
+A manutenção observada por $G$ é $m\in\{0,2\}$ em $L$ ou $m\in\{1,3\}$ em $H$. Após a execução, $O$ recupera $m=l'+[y-1]_+$ pelo estoque e pelo gasto da expansão. Com a linha do objeto no demonstrativo, $C$ observa $y$ e $q$. Se $y>0$, então $l'=4(1-q)$, pois $l'\le3$. Se $y=0$, o único caso possível é $m=0$. O resultado vale também após um corte inesperado.
+
+\subt{Ano 2 e continuação mecânica}
+Nos anos 3 e 4 as ações são fixas. No ano 2, $G$ executa o máximo, exceto se o tipo for $H$, o choque for positivo, as dotações forem $A$ nos dois anos e já tiver ocorrido um corte no ano 1. Nesse caso, volta a cortar. $O$ escolhe $A$, ressalvados os empates abaixo. Sem expansão não há escolha de dotação e $G$ executa o máximo.
+
+{\tabsetup
+\begin{tabularx}{\linewidth}{@{}Ycccc@{}}
+\toprule
+\cab{Com estudo aprovado} & \cab{$A$, integral} & \cab{$A$, corte} & \cab{$D$, integral} & \cab{$D$, corte}\\\midrule
+$L$, choque $-1$ & $A$ & $A$ & $A$ & $A$\\
+$L$, choque $+1$ & $*$ & $*$ & $A$ & $*$\\
+$H$, choque $-1$ & $*$ & $*$ & $*$ & $*$\\
+$H$, choque $+1$ & $A$ & $A$ & $*$ & $A$\\
+\bottomrule
+\end{tabularx}\par}
+{\small\color{muted}As colunas descrevem o ano 1. Cada $*$ permite qualquer mistura entre $A$ e $D$ no ano 2. Sem estudo, $A$ é estritamente preferido quando há expansão.\par}
+
+No empate, trocar $A$ por $D$ reduz o serviço antigo em $1/4$ e aumenta o novo em $1/4$ em cada ano restante. Para $O$, o saldo anual é $-5/4+4/4+1/4=0$. O último termo representa a menor exposição à falha publicada. O passivo total e o gasto ficam iguais.
+\subt{Decisão de apurar}
+Cada troca de $A$ por $D$ em empate altera $\mathcal B(0{,}95)$ em $-0{,}6435953125$. Mesmo se $O$ desempatar conforme a apuração, o efeito indireto máximo em $U_C$ é $0{,}2\times0{,}6435953125<0{,}57$, custo descontado do exame. O benefício direto descontado de detectar um estudo falso é $0{,}95\times2$. Logo, $C$ apura todo estudo distorcido e nenhum estudo verdadeiro.
+
+Na referência, não há prêmio por detecção, e $C$ nunca apura. Em $N$, o demonstrativo só informa o passivo da rede antiga. A decisão inicial de $G$ e as dotações anteriores ao choque não revelam o tipo. Se $p=\Prob(H\mid N)$, o ganho de apurar é $0{,}95(3p-0{,}6)$. Assim, $C$ apura para $p>0{,}2$, não apura para $p<0{,}2$ e pode misturar na igualdade.
+
+\subt{Ano 1 e execução inicial}
+$G$ só corta no ano 1 se houver expansão sem linha divulgada, tipo $H$, choque $+1$ e dotação $A$. Nesse caso o corte rende $0{,}005185$ a mais. Comparando as duas dotações antes do choque, $O$ prefere $A$ para cada tipo, com vantagem mínima de $1{,}624275$. No ano zero, $G$ executa $\yc=\dc$ e $O$ escolhe $\dc=3$ tanto na aprovação quanto na recusa.
+
+\pag{04}{Sinalização}{O jogo reduzido de autorização}
+\lead{A probabilidade de custo alto que torna a aprovação atraente depende do procedimento escolhido. Ela fica abaixo da probabilidade inicial de 50\% em todas as rotas.}
+
+\subt{Valores após otimizar as decisões futuras}
+A tabela faz a média dos dois choques. Primeiro adota-se $A$ em todos os empates. A coluna social exclui custos de instrução e apuração. As utilidades ainda não incluem perdas por detecção.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\cab{Decisão} & \cab{Tipo} & \cab{Proponente $U_P^b$} & \cab{Orçamento $U_O^b$} & \cab{Social $\mathcal B(0{,}95)$}\\\midrule
+Recusa & ambos & $3{,}88234000$ & $30{,}3037400$ & $31{,}670668750$\\
+Aprovação $B$ ou $N$ & $L$ & $8{,}03625000$ & $32{,}1922500$ & $34{,}617734375$\\
+Aprovação $B$ ou $N$ & $H$ & $7{,}00151000$ & $20{,}4625500$ & $20{,}396471875$\\
+Aprovação com estudo & $L$ & $7{,}92543125$ & $31{,}8053625$ & $34{,}617734375$\\
+Aprovação com estudo & $H$ & $6{,}65388125$ & $19{,}8529125$ & $22{,}025484375$\\
+\bottomrule
+\end{tabular*}\par}
+
+\subt{Melhor resposta de quem aprova}
+Sejam $p_r=\Prob(H\mid r)$ e $\alpha_r=\Prob(x=1\mid r)$. Subtraindo o valor de recusar, o ganho esperado de $O$ por aprovação é
+\[
+ \begin{aligned}
+ B,\ N:\quad &1{,}888510-11{,}729700\,p_r
+    -0{,}9\,\ind\{r=N\}\,p_r\,a_N,\\
+ F_L,\ F_H:\quad &1{,}5016225-11{,}952450\,p_r .
+ \end{aligned}
+\]
+Aqui $a_N$ é a probabilidade de apuração ao aprovar $N$. O desconto de $0{,}9$ multiplica a perda unitária de $O$ por classificação indevida detectada. Como $C$ só pode apurar $N$ a partir de $p_r=0{,}2$, o termo extra é zero na região em que a aprovação seria vantajosa. Os limiares são
+\[
+ p_B^*=\pN=\frac{188851}{1172970}\simeq0{,}1610024,\qquad
+ \pF=\frac{600649}{4780980}\simeq0{,}1256330 .
+\]
+Portanto $\alpha_r=1$ abaixo do limiar, $\alpha_r=0$ acima dele e $\alpha_r\in[0,1]$ na igualdade. A retirada nunca admite aprovação.
+
+\subt{Melhor resposta do proponente}
+Para cada estudo $r$, sejam $u_r,v_r\in[0,1]$ as chances de escolher $D$ nos empates alcançados após aprovação em $(L,+1)$ e $(H,-1)$, respectivamente, dadas as decisões de controle. Em cada tipo, o desempate afeta metade dos choques. Escreva $t=0{,}04024125$, metade do acréscimo de utilidade de $P$ ao escolher $D$.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\cab{Mensagem} & \cab{Ganho se aprovada $g_{Lr}$} & \cab{Ganho se aprovada $g_{Hr}$} & \cab{Custo $\kappa_r$}\\\midrule
+$B$ & $4{,}15391$ & $3{,}11917$ & $0$\\
+$N$ & $4{,}15391$ & $3{,}11917$ & $0{,}2$\\
+$F_L$ & $4{,}04309125+t u_r$ & $1{,}37154125+t v_r$ & $0{,}5$\\
+$F_H$ & $2{,}64309125+t u_r$ & $2{,}77154125+t v_r$ & $0{,}5$\\
+\bottomrule
+\end{tabular*}\par}
+O ganho líquido sobre a retirada é $\alpha_r g_{\theta r}-\kappa_r$. Para estudo falso, já se deduziu $0{,}7\times2$. Na linha $N$, qualquer aprovação com probabilidade positiva implica $a_N=0$. Se $\alpha_N=0$, só resta o custo de instrução.
+
+\pag{05}{Equilíbrios sequenciais}{Todas as estratégias de entrada}
+\lead{O conjunto de equilíbrios contém estratégias diferentes que produzem o mesmo resultado. A caracterização abaixo inclui as misturas e as restrições sobre mensagens que ninguém envia.}
+
+\subt{Referência $\Gamma_0$}
+Se $\alpha_B>0$, os dois tipos estritamente preferem enviar $B$, pois o custo é zero. Bayes implica $p_B=1/2>p_B^*$, o que exigiria $\alpha_B=0$. Logo, \bld{a expansão é sempre recusada}. Cada tipo pode misturar livremente entre $B$ e retirada, desde que o posterior em $B$ seja pelo menos $p_B^*$. Se ninguém enviar $B$, a mesma condição vale para a crença fora da trajetória.
+
+\subt{PLP $\Gamma_1$}
+Seja $s_{\theta r}$ a probabilidade de o tipo $\theta$ enviar $r$. Nas três famílias abaixo, as probabilidades restantes vão para a retirada. Nas linhas com envio, $r$ é a única mensagem paga que aparece. Escreva $u=u_{F_L}$ e $v=v_{F_L}$.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
+\toprule
+\cab{Família} & \cab{$s_{Lr}$} & \cab{$s_{Hr}$} & \cab{$\alpha_r$} & \cab{Ganho líquido de $L$}\\\midrule
+Retirada & $0$ & $0$ & --- & $0$\\\esp
+$N$ & $1$ & $\pN/(1-\pN)$ & $0{,}2/3{,}11917$ & $0{,}06635$\\\esp
+$F_L$ & $1$ & $\pF/(1-\pF)$ & $\dfrac{0{,}5}{1{,}37154125+t v}$ & $0{,}93191$ a $0{,}98859$\\
+\bottomrule
+\end{tabular*}\par}
+O ganho líquido de $H$ é zero nas três famílias. Para toda mensagem paga $j$ sem uso, admitem-se precisamente as crenças e respostas da página 4 que satisfaçam
+\[
+ \alpha_j g_{Hj}-\kappa_j\le0,\qquad
+ \alpha_j g_{Lj}-\kappa_j\le \text{ganho líquido de }L\text{ na família}.
+\]
+
+\subt{Por que a lista é exaustiva}
+\bld{1. O tipo alto precisa retirar com probabilidade positiva.} Toda rota paga utilizada exige alguma chance de aprovação. Logo, sua fração de tipos altos é no máximo $0{,}161003$. Se todos os $H$ enviassem pedidos, essa fração no conjunto dos pedidos seria ao menos $1/2$. Assim, a retirada é ótima para $H$ e seu ganho é zero.
+
+\bld{2. Toda rota paga utilizada contém ambos os tipos.} Apenas $H$ implicaria recusa certa. Apenas $L$ implicaria aprovação certa, com desvio lucrativo para $H$. Pela indiferença de $H$, $\alpha_r=\kappa_r/g_{Hr}\in(0,1)$. Então $p_r=p_r^*$ e Bayes fixa $s_{Hr}/s_{Lr}=p_r^*/(1-p_r^*)$.
+
+\bld{3. Uma só rota pode sobreviver.} Em $F_H$, $g_{Lr}<g_{Hr}$, e a aprovação que deixa $H$ indiferente dá prejuízo a $L$. Nas outras duas rotas, o ganho de $L$ é positivo e os intervalos da tabela são disjuntos. Portanto $L$ não mistura entre elas nem se retira se houver envio.
+
+\bld{Consistência.} Para sustentar cada família, pode-se atribuir probabilidade um a $H$ em pedidos ausentes. Em uma sequência de estratégias completamente mistas, basta dar a cada um desses pedidos peso $\varepsilon$ em $H$ e $\varepsilon^2$ em $L$, normalizando por tipo. Outras crenças permitidas decorrem de ajustar a razão dos pesos. As demais ações recebem pequenas perturbações positivas e as crenças sucessoras seguem Bayes e os sinais da página 3.
+
+\pag{06}{Comparação}{Efeitos em todos os equilíbrios}
+\lead{A taxa de aprovação dos pedidos supera a taxa de aprovação no conjunto de candidatos, pois parte dos candidatos de custo alto se retira.}
+
+\subt{Probabilidades e indicadores}
+Para uma rota utilizada $r$, escreva $p=p_r^*$, $b=p/(1-p)$, $M_r=(1+b)/2$ e $z=M_r\alpha_r$. Assim, $M_r$ é a probabilidade de apresentar um pedido e $z$ é a probabilidade total de aprovação. A chance de aprovação condicional ao tipo é $\alpha_r$ para $L$ e $b\alpha_r$ para $H$.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\cab{Medida} & \cab{Referência ou retirada} & \cab{$N$} & \cab{$F_L$}\\\midrule
+Aprovação de $L$ & $0$ & $6{,}4120\%$ & $35{,}4162$ a $36{,}4553\%$\\
+Aprovação de $H$ & $0$ & $1{,}2304\%$ & $5{,}0888$ a $5{,}2381\%$\\
+Aprovação total & $0$ & $3{,}8212\%$ & $20{,}2525$ a $20{,}8467\%$\\
+Dotação inicial menos execução & $0$ & $0$ & $0$\\
+Serviço da rede & $1$ & $1$ & $0{,}981508$ a $1$\\
+Serviço adicional & $0$ & $0{,}030231$ & $0{,}167953$ a $0{,}187133$\\
+Passivo final & $0$ & $0{,}046791$ & $0{,}190316$ a $0{,}195900$\\
+Bem-estar esperado & $31{,}670669$ & $31{,}576600$ & $31{,}581532$ a $31{,}654390$\\
+\bottomrule
+\end{tabular*}\par}
+Na família $N$, a probabilidade de classificação indevida aprovada é $zp=0{,}6152\%$. Nenhuma é apurada. Em $F_L$, a probabilidade de distorção aprovada é $zp$, de $2{,}5444\%$ a $2{,}6190\%$. Todas são detectadas. Os demais desvios definidos na formalização têm probabilidade zero nas respectivas famílias, inclusive a omissão no prazo.
+
+\subt{Conjunto de diferenças entre regimes}
+Ordene o vetor pelas linhas da tabela, excluindo a aprovação total, que é a média das duas primeiras. Denote por $m_0$ o vetor de referência e por $m_N$ a coluna de $N$. Então
+\[
+ \mathcal D=\{\mathbf 0,m_N-m_0\}
+ \ \cup\ \{m_F(u,v)-m_0: (u,v)\in[0,1]^2\}.
+\]
+Para reconstruir $m_F$, tome $p=\pF$, $r=F_L$, $w=(1-p)u+pv$ e $J=\tfrac18\sum_{i=2}^4\delta^i/\sum_{i=1}^4\delta^i$, com $\delta=0{,}95$. Os dois índices de serviço e o passivo são
+\[
+ 1-zJw,\qquad z\big[(1-p)\,0{,}875+p\,q_H+Jw\big],\qquad
+ z\big[(1-p)/2+4p\big].
+\]
+Aqui $q_H\simeq0{,}419905489$ é o índice descontado da média dos perfis anuais $(1,3/4,1/2,1/4)$ e $(1/2,1/4,0,0)$, antes do desempate. A cada troca de $A$ por $D$ em empate, a rede perde $1/4$ e a expansão ganha $1/4$ nos anos 2 a 4.
+
+\subt{Conta do bem-estar}
+Para $\Base=31{,}67066875$, vale $\Ex[W]=\Base+zB_r-M_r\kappa_r$. O ganho por aprovação após o custo do controle é $B_N\simeq0{,}65740805$ ou
+\[
+ B_F=(1-p)34{,}617734375+p(22{,}025484375-0{,}57)
+      -\Base-0{,}32179765625w.
+\]
+Cada indicador é uma função afim ou uma razão de funções afins com denominador positivo em $(u,v)$. Seus extremos estão nos vértices do quadrado. Os intervalos da tabela não podem ser combinados livremente.
+
+\pag{07}{Sensibilidade}{Quando muda o resultado?}
+\lead{Quanto o proponente precisa perder com a detecção de um estudo falso para que o bem-estar aumente na família com estudo?}
+
+\subt{Perda individual por estudo falso}
+Varie apenas $\phi=\phi_{PZ}$ entre 2 e 3. Esse parâmetro representa uma perda administrativa ou reputacional hipotética. A minuta não estipula esse valor. A detecção continua certa em caso de estudo falso aprovado. Para manter o tipo $H$ indiferente em $F_L$,
+\[
+ \alpha_F(\phi,v)=\frac{0{,}5}{2{,}77154125+0{,}04024125v-0{,}7\phi}.
+\]
+O denominador permanece acima de $0{,}5$. A composição dos pedidos é a mesma porque o limiar de $O$ não mudou. Aumentar $\phi$ reduz o ganho de imitar $L$ se a aprovação ocorrer. Para restaurar a indiferença de $H$, a probabilidade de aprovação na mistura de equilíbrio aumenta.
+
+Como $\Ex[W]-\Base=M_F(\alpha_F B_F-0{,}5)$, o ganho nessa família é positivo se e somente se
+\[
+ \phi>\phi^*(u,v)=\frac{2{,}77154125+0{,}04024125v-B_F(u,v)}{0{,}7}.
+\]
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+\cab{$u$} & \cab{$v$} & \cab{Limiar $\phi^*$} & \cab{$\Delta W$ em 2} & \cab{$\Delta W$ em 2,5} & \cab{$\Delta W$ em 3}\\\midrule
+0 & 0 & $2{,}11156$ & $-0{,}01628$ & $+0{,}07611$ & $+0{,}26479$\\
+0 & 1 & $2{,}22680$ & $-0{,}03215$ & $+0{,}05150$ & $+0{,}21742$\\
+1 & 0 & $2{,}51351$ & $-0{,}07494$ & $-0{,}00265$ & $+0{,}14499$\\
+1 & 1 & $2{,}62875$ & $-0{,}08914$ & $-0{,}02427$ & $+0{,}10439$\\
+\bottomrule
+\end{tabular*}\par}
+Acima do maior limiar, toda a família $F_L$ produz ganho social no intervalo estudado. As famílias de retirada e $N$ continuam possíveis. Portanto nem mesmo nesse caso se obtém ganho estrito em todos os equilíbrios do PLP.
+
+\subt{Frequência de projetos caros}
+Se a probabilidade inicial de $H$ for $\pi>\pN$, a prova de exaustividade continua válida. Nas famílias com apresentação, a probabilidade de envio de $H$ e a massa total de pedidos passam a ser
+\[
+ s_{Hr}=\frac{1-\pi}{\pi}\frac{p_r^*}{1-p_r^*},\qquad
+ M_r=\frac{1-\pi}{1-p_r^*}.
+\]
+As chances condicionais de aprovação dos pedidos não mudam. Nesse intervalo, uma prevalência maior de custo alto reduz a quantidade de pedidos e a magnitude do efeito social. Abaixo do limiar, já se admite, por exemplo, aprovação de todos os pedidos $B$ quando ambos os tipos os apresentam.
+
+\subt{Efeito do piso orçamentário}
+O piso de 3 já é atendido voluntariamente na referência. Com a expansão, a vantagem de reservar 3 em vez de 2 é $5{,}231075$ para $O$ em ambos os perfis na referência. 
+
+\nota{Leitura para a proposta}{Se a relevância for obrigatória e o restante da instância for mantido, desaparece a rota $N$. A retirada e a família $F_L$ permanecem. Os resultados mostram por que é importante medir o custo de preparação dos estudos, inclusive os rejeitados, e a qualidade da manutenção posterior.}
+
+\end{document}

@@ -1,0 +1,263 @@
+% !TeX program = pdflatex
+% Arquivo autônomo. Compile duas vezes com pdflatex ou use latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.97]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=23mm,right=23mm,
+ headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,booktabs,array,enumitem,fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{142F43}
+\definecolor{ink}{HTML}{1E3340}
+\definecolor{teal}{HTML}{115D56}
+\definecolor{rust}{HTML}{A04625}
+\definecolor{muted}{HTML}{4B6574}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulegray}{HTML}{C2D3D7}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Desenho de mecanismo para a capacidade de custeio},
+ pdfsubject={Nota técnica da minuta alternativa},
+ pdflang={pt-BR}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\small FINANÇAS PÚBLICAS\quad\textcolor{muted}{/}\quad PLP DE 2026}
+\fancyhead[R]{\sffamily\small\color{muted}Desenho de mecanismos\enspace\textcolor{rust}{\textbullet}\enspace\itshape\campo}
+\fancyfoot[L]{\sffamily\small\color{muted}Sustentabilidade fiscal-operacional}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage\enspace\textcolor{muted}{/ \pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}\vskip 4pt}
+\newcommand{\campo}{Resultados}
+\newcommand{\pag}[3]{\clearpage\renewcommand{\campo}{#2}%
+ \pdfbookmark[1]{#3}{pag#1}%
+ {\sffamily\bfseries\color{rust}\large #1\quad}{\sffamily\bfseries\color{navy}\fontsize{22}{25}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{teal}\fontsize{14}{16}\selectfont #1\par}\nopagebreak\vspace{-3pt}}
+\newcommand{\lead}[1]{{\sffamily\fontsize{13.2}{16.6}\selectfont\color{navy}#1\par}}
+\newcommand{\bld}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\nota}[2]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}%
+ {\sffamily\bfseries\color{teal}#1}\quad #2}}\par\endgroup}
+\newcommand{\cab}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.22}\arrayrulecolor{rulegray}\setlength{\tabcolsep}{5pt}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\vazio}{\varnothing}
+\newcommand{\custo}{\mathcal K}
+\newcommand{\Ltot}{L^{\rm tot}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.1pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{nosep,topsep=3pt,leftmargin=15pt,itemsep=4pt,label=\textcolor{teal}{\small\textbullet}}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\efeito}{\Delta W}
+\newcommand{\GL}{G_L}
+\newcommand{\GH}{G_H}
+\newcommand{\esp}{\addlinespace[5pt]}
+\pdfbookmark[1]{Resultado da proposta alternativa}{inicio}
+{\sffamily\color{rust}\bfseries NOTA TÉCNICA\quad / \quad MINUTA ALTERNATIVA À LRF\par}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\color{navy}Como selecionar projetos que o ente\\consegue manter\par}
+\vspace{3pt}
+\lead{Na simulação central, o novo procedimento aprova os projetos que cabem na margem de custeio e evita a entrada dos que a excedem. O bem-estar esperado passa de 31,6707 para 32,6242, já descontado o custo de verificar as propostas.}
+
+\subt{Por que mudar o procedimento}
+Na primeira minuta, um projeto caro podia ser aprovado antes de a distorção ser detectada. A vantagem da aprovação estimulava alguns proponentes a arriscar. A nova versão antecipa a revisão técnica e exige que o custeio adicional caiba nos recursos disponíveis depois da manutenção essencial. O proponente conhece a regra de revisão antes de decidir se apresenta o projeto.
+
+\subt{Comparação com os equilíbrios anteriores}
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\cab{Regime e resultado} & \cab{Aprovação} & \cab{Serviço novo} & \cab{Passivo} & \cab{Bem-estar}\\\midrule
+Referência & $0\%$ & $0$ & $0$ & $31{,}6707$\\\esp
+Primeiro PLP, retirada & $0\%$ & $0$ & $0$ & $31{,}6707$\\\esp
+Primeiro PLP, pedido $N$ & $3{,}82\%$ & $0{,}0302$ & $0{,}0468$ & $31{,}5766$\\\esp
+Primeiro PLP, estudo $F_L$ & $20{,}25$ a $20{,}85\%$ & $0{,}1680$ a $0{,}1871$ & $0{,}1903$ a $0{,}1959$ & $31{,}5815$ a $31{,}6544$\\\esp
+\rowcolor{pale}\bld{Alternativa, caso central} & $\mathbf{50\%}$ & $\mathbf{0{,}4375}$ & $\mathbf{0{,}2500}$ & $\mathbf{32{,}6242}$\\
+\bottomrule
+\end{tabular*}\par}
+{\small\color{muted}Médias por candidato, inclusive os retirados. Serviço novo é o índice descontado de disponibilidade, de 0 a 1. Passivo é a manutenção pendente ao fim do quarto ano. $N$ indica pedido de não relevância e $F_L$ indica estudo que declara baixo custo.\par}
+
+\subt{O que melhora e o que piora}
+O ganho esperado é de $0{,}95353$ unidade de bem-estar em relação ao melhor resultado anterior. A disponibilidade da rede existente permanece em 1. O novo serviço se expande, mas deixa passivo médio de $0{,}25$, superior ao das demais alternativas. O critério de bem-estar já desconta o custo terminal desse passivo.
+
+\nota{Conclusão condicionada}{Os valores são fictícios. A vantagem depende da qualidade da prova técnica, do custo da revisão e de a regra ser cumprida. Se o objetivo exclusivo fosse minimizar o passivo, não expandir produziria o menor valor nesta instância.}
+
+\vfill
+{\small\bld{Base de comparação}\quad Instância da página 8 de \textit{Expansão e manutenção de ativos e serviços públicos} e equilíbrios da nota \textit{Quando a expansão é aprovada?}, páginas 5 e 6. A minuta alternativa consta do arquivo \texttt{PLP\_sustentabilidade.pdf}.\par}
+
+\pag{02}{Regras}{O mecanismo proposto}
+\lead{A pergunta central é se o proponente de um projeto sem cobertura ganha ao tentar apresentá-lo como financiável. O mecanismo procura tornar essa tentativa desvantajosa antes de comprometer recursos públicos.}
+
+\subt{Da regra jurídica à escolha de cada participante}
+{\tabsetup
+\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}Y@{}}
+\toprule
+\cab{Minuta} & \cab{Regra de decisão no modelo}\\\midrule
+\bld{Art. 16-A} & A unidade proponente $P$ conhece o perfil de custo. Pode retirar o objeto, declarar o custo que cabe na margem ou informar que o objeto precisa de adequação. Não há atalho por autodeclaração de irrelevância.\\\esp
+\bld{Art. 16-B} & A instância orçamentária $O$ calcula a margem ano a ano. Uma despesa que excede a margem impede aprovação na configuração apresentada. Uma versão com escopo diferente é outra decisão.\\\esp
+\bld{Art. 16-C} & Após o registro, há conferência comum e revisão adicional com probabilidade $p$ definida antes do protocolo. A revisão confronta a documentação com fontes independentes. A mesma iniciativa não pode repetir o sorteio.\\\esp
+\bld{Art. 16-D} & Uma divergência impeditiva não sanada bloqueia o ato. A decisão final sobre os projetos admissíveis permanece com $O$. O caso simulado não envolve emergência.\\\esp
+\bld{Art. 45-A} & A manutenção essencial da rede existente tem prioridade anual no orçamento. O gestor $G$ continua a decidir a execução. O controle $C$ mantém sua decisão posterior de apurar, sem participar da revisão administrativa inicial.\\
+\bottomrule
+\end{tabularx}\par}
+
+\subt{Qual custo cabe na margem}
+O orçamento anual de operação é 4 e a necessidade essencial da rede existente é 2. Para cada um dos quatro exercícios, o custeio previsto da expansão precisa satisfazer
+\[
+ \widehat c_t\le M_t,\qquad M_t=4-2=2,\qquad
+ c_L=1+1=2,\quad c_H=1+2=3 .
+\]
+O perfil $L$ cabe na margem. O perfil $H$ precisa de reformulação ou de recursos adicionais. No exemplo, a alternativa do tipo $H$ é retirar o projeto. A prova cobre o custo projetado antes do choque. No primeiro ano, a manutenção efetiva ainda pode variar em uma unidade para cima ou para baixo, com chances iguais.
+
+\subt{O que permanece igual ao primeiro jogo}
+O tipo alto ocorre com probabilidade $1/2$. A instrução custa $\kappa=0{,}5$ por pedido, mesmo recusado. Mantêm-se o orçamento inicial de 6, o compromisso anterior de 1, a implantação de 2, as preferências dos jogadores e a tecnologia de operação. A dotação inicial do ativo antigo é 3. Os cálculos conservam o desconto social de $0{,}95$ e o custo terminal de 2 por unidade pendente.
+
+\nota{Custo novo}{Cada revisão custa $c=0{,}6$ no ano zero. É uma hipótese de simulação, baseada na escala de custo do exame posterior. A instrução ordinária já inclui a conferência comum. A página 5 testa custos adicionais.}
+
+\pag{03}{Incentivos}{Por que os tipos se separam}
+\lead{A seleção decorre de duas condições. O projeto de custo baixo deve ter motivo para se apresentar, e o projeto de custo alto deve preferir sair a subestimar o custeio.}
+
+\subt{Valores de continuação}
+Nos dois primeiros anos, a regra de manutenção da rede exclui a dotação $(1,3)$ e mantém $(2,2)$ quando há expansão. Recalculando as decisões de $G$ de trás para a frente, obtêm-se os valores a seguir. A tabela antecede os custos de instrução, revisão e apuração.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\cab{Decisão} & \cab{Proponente $P$} & \cab{Orçamento $O$} & \cab{Valor social bruto}\\\midrule
+Recusa & $3{,}88234000$ & $30{,}3037400$ & $31{,}670668750$\\
+Aprovar $L$ & $7{,}92543125$ & $31{,}8053625$ & $34{,}617734375$\\
+Aprovar $H$ por erro & $6{,}65388125$ & $19{,}8529125$ & $22{,}025484375$\\
+\bottomrule
+\end{tabular*}\par}
+Se o perfil $L$ for comprovado, $O$ prefere aprovar por $1{,}5016225$. O ganho bruto privado da aprovação, sobre a retirada, é $\GL=4{,}04309125$ ou $\GH=2{,}77154125$. Para a prova, ignora-se qualquer perda do tipo $H$ por eventual detecção posterior. Isso favorece o desvio na comparação.
+
+\subt{Tecnologia de revisão}
+Seja $s$ a probabilidade de uma revisão do tipo $L$ produzir evidência conclusiva $E$ de que o custo previsto cabe na margem. Seja $d$ a probabilidade de a revisão impedir a aprovação de um objeto $H$ que imite $L$, após as correções e o reexame. Os números medem o resultado final de cada revisão, não apenas a emissão de um alerta.
+
+A hipótese de identificação é $\Prob(E\mid H)=0$. Por exemplo, pode haver prova documental independente das quantidades mínimas e dos preços aplicáveis ao escopo completo. A simples ausência de divergência não constitui $E$. Um erro pode deixar $H$ prosseguir sem essa prova. Os casos sem $E$ podem ser rejeitados por $O$ e não são necessários para assegurar a participação de $L$.
+
+\subt{Compatibilidade de incentivos e participação}
+Mesmo que toda tentativa que escape da revisão seja aprovada, o retorno esperado de imitar $L$ é limitado por
+\[
+ U_H(\text{imitar})-U_H(\text{retirar})\le (1-pd)\GH-\kappa .
+\]
+Para $L$, mesmo com rejeição de todos os demais pedidos, a prova $E$ garante o ganho mínimo
+\[
+ U_L(\text{enviar})-U_L(\text{retirar})\ge ps\GL-\kappa .
+\]
+Logo, se $(1-pd)\GH<\kappa<ps\GL$, o tipo $H$ desiste e $L$ apresenta o projeto. Por Bayes, toda proposta admissível observada com probabilidade positiva é de $L$ e recebe aprovação. A evidência exclusiva impede sustentar a retirada de todos por crenças pessimistas. O modelo implementa a seleção dos tipos, sem obrigar $H$ a revelar seu custo exato.
+
+\nota{Equilíbrio sequencial}{Após $E$, até uma proposta inesperada é de $L$ em toda perturbação de suporte pleno. Nas demais histórias, $O$ aplica Bayes e aprova se a chance de $H$ for inferior a $1{,}5016225/11{,}95245$, podendo misturar na igualdade. Os incentivos estritos fixam a entrada, mas não exigem unicidade das crenças fora da trajetória.}
+
+\pag{04}{Otimização}{Quanto revisar}
+\lead{A escolha é a menor frequência de revisão que satisfaz as restrições de incentivo com a margem de segurança especificada. A taxa numérica é uma simulação de regra local para a classe ordinária.}
+
+\subt{Escolha da taxa de revisão}
+Considere frequências em passos de cinco pontos percentuais, $\mathcal P=\{0;0{,}05;\ldots;1\}$. Para testar falhas de revisão, exija $s\ge s_0=0{,}90$ e $d\ge d_0=0{,}95$. Esses valores são hipóteses, não estimativas de eficiência de qualquer órgão. Suponha que a qualidade da revisão se mantenha em toda a grade.
+
+Defina $B_L=34{,}617734375-31{,}67066875=2{,}947065625$. Como todo pedido que não foi sorteado é de $L$ em equilíbrio, ele é aprovado. Para limitar o resultado por baixo, admita a recusa de todo $L$ revisado que não consiga a prova $E$. O problema restrito é
+\[
+ \max_{p\in\mathcal P}\ \frac{1}{2}
+ \left\{[1-p(1-s_0)] B_L-\kappa-pc\right\}
+ \quad\text{sujeito a}\quad
+ (1-pd_0)\GH<\kappa<ps_0\GL.
+\]
+O objetivo decresce em $p$. Para ser admissível,
+\[
+ p>\max\left\{\frac{1-\kappa/\GH}{d_0},\frac{\kappa}{s_0\GL}\right\}
+ =\max\{0{,}862732;\,0{,}137409\}\quad\text{(valores arredondados).}
+\]
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+\cab{Revisão} & \cab{Piso de $L$} & \cab{Teto de $H$ ao imitar} & \cab{Piso de $\efeito$} & \cab{Restrições}\\\midrule
+$80\%$ & $2{,}41103$ & $+0{,}16517$ & --- & Falham\\
+$85\%$ & $2{,}59296$ & $+0{,}03352$ & --- & Falham\\
+\rowcolor{pale}$\mathbf{90\%}$ & $\mathbf{2{,}77490}$ & $\mathbf{-0{,}09813}$ & $\mathbf{+0{,}82091}$ & \bld{Atendidas}\\
+$95\%$ & $2{,}95684$ & $-0{,}22977$ & $+0{,}79855$ & Atendidas\\
+$100\%$ & $3{,}13878$ & $-0{,}36142$ & $+0{,}77618$ & Atendidas\\
+\bottomrule
+\end{tabular*}\par}
+Assim, $p^*=90\%$ na grade e nas restrições escolhidas. As frequências menores não asseguram os dois incentivos pelo teste conservador. Isso não demonstra que falhariam sob toda tecnologia possível. Iniciativas críticas ou sem base para amostragem passam por revisão integral na minuta.
+
+\subt{Resultado central com revisão precisa}
+Com $s=d=1$ e $p=0{,}90$, a probabilidade de aprovação é 1 em $L$ e 0 em $H$. Só metade dos candidatos apresenta o estudo. A revisão ocorre em $0{,}5\times0{,}9=0{,}45$ dos candidatos. Não há estudo falso aprovado no equilíbrio e $C$ não ganha com nova apuração.
+\[
+ \Ex[W_2]=31{,}67066875+\tfrac12
+ \big(2{,}947065625-0{,}5-0{,}9\times0{,}6\big)
+ =\mathbf{32{,}6242015625}.
+\]
+A vantagem sobre a referência é $0{,}9535328125$. Com revisão integral, seria $0{,}9235328125$. A diferença de $0{,}03$ quantifica a economia de verificar 90\% em vez de todos os pedidos no caso central.
+
+O ganho depende de adquirir informação em tempo de impedir um compromisso inviável. O parâmetro $c$ inclui o uso dessa tecnologia antes da aprovação. A comparação não pressupõe que informações que só surgem com o uso do ativo estejam disponíveis antecipadamente.
+
+\pag{05}{Limites}{Quando o ganho pode desaparecer}
+\lead{O ganho depende de condições que precisam ser medidas. Uma exigência formal de revisão, por si só, não assegura a qualidade da evidência nem a execução da regra.}
+
+\subt{Custo de implantação}
+Seja $F$ o custo fixo adicional por candidato, inclusive os retirados, com pessoal, sistemas e treinamento. No caso central, para $p=0{,}9$,
+\[
+ \efeito=\tfrac12(2{,}947065625-0{,}5-0{,}9c)-F .
+\]
+Com $F=0$, a vantagem desaparece em $c\simeq2{,}71896$ por revisão. Sob os limites de qualidade da página 4, a garantia conservadora só vale para $c<2{,}42426$, aproximadamente.
+
+{\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\cab{Custo de revisão $c$} & \cab{Custo fixo $F$} & \cab{Ganho central} & \cab{Limite inferior}\\\midrule
+$0{,}6$ & $0$ & $+0{,}95353$ & $+0{,}82091$\\
+$1$ & $0$ & $+0{,}77353$ & $+0{,}64091$\\
+$2$ & $0$ & $+0{,}32353$ & $+0{,}19091$\\
+$3$ & $0$ & $-0{,}12647$ & $-0{,}25909$\\
+$0{,}6$ & $1$ & $-0{,}04647$ & $-0{,}17909$\\
+\bottomrule
+\end{tabular*}\par}
+
+\subt{Três riscos para a separação}
+\bld{A prova pode ser imitada.} Se $H$ também consegue obter $E$, uma proposta inesperada pode ser atribuída a $H$. Se toda evidência favorável estiver ao alcance dos dois tipos, crenças pessimistas podem sustentar a retirada de todos. Ainda pode haver equilíbrio com separação, mas a prova de que todo equilíbrio apresenta esse resultado deixa de valer.
+
+\bld{O custo para quem decide pode ser pequeno.} Para $p=0{,}9$, $s_0=0{,}90$ e $d_0=0{,}95$, o custo privado de participar deve estar estritamente entre $0{,}40187$ e $3{,}27490$, aproximadamente, para passar no teste conservador. Se todo o ônus recair sobre outra unidade, a conta muda. A resposta é reavaliar a verificação, sem criar taxas ou burocracia artificial.
+
+\bld{O sorteio pode ser contornado.} Uma reapresentação sem registro, classificação manipulada ou revisão meramente formal diminui a chance efetiva de bloqueio. Com as demais premissas centrais, em uma taxa de revisão de 90\%, é preciso bloquear mais de $91{,}07\%$ das imitações revisadas para a garantia conservadora.
+
+\nota{Manutenção residual}{Sob choque favorável, $L$ entrega serviço pleno e não acumula passivo. Sob choque adverso, entrega $0{,}75$ em cada exercício e termina com uma unidade pendente. Em média, $0{,}5$ dos candidatos são aprovados, gerando $0{,}5\times0{,}875=0{,}4375$ de serviço adicional e $0{,}5\times0{,}5=0{,}25$ de passivo.}
+
+\subt{Compromisso da Administração}
+A revisão prévia é modelada como procedimento cumprido, com custo administrativo e erros. A demonstração não cobre conluio entre avaliador e proponente, tentativas repetidas em exercícios distintos ou transferência da despesa para outro ente. Se a investigação posterior for a única maneira de obter informação independente, a seleção demonstrada não está assegurada.
+
+\pag{06}{Aplicação}{O que verificar antes da adoção}
+\lead{A taxa de 90\% resolve um problema numérico específico. A minuta exige que cada ente justifique seu procedimento com evidências e adote revisão integral quando não puder fazê-lo.}
+
+\subt{Como testar a regra em dados reais}
+\bld{1. Reconstruir a informação original.} Selecionar uma amostra de propostas, inclusive recusadas, e ocultar dos revisores os resultados posteriores. Registrar os preços, as quantidades, os contratos e a margem que eram conhecidos na data da decisão. Verificar se a mesma disponibilidade sustentou mais de uma promessa de custeio.
+
+\bld{2. Medir erros e custos.} Comparar a revisão com uma segunda avaliação independente e mais completa. Separar a rejeição injustificada de projeto viável, a aprovação indevida de projeto sem margem e o aumento de custo por choque posterior. Registrar horas técnicas, despesas administrativas, tempo de espera e custos de adiamento. A taxa de irregularidades observadas, sozinha, não mede a taxa de detecção.
+
+\bld{3. Recalcular a regra.} Usar estimativas conservadoras para a confirmação e o bloqueio, por classe de risco. Se o custo privado e a vantagem da aprovação forem incertos, testar intervalos. Na falta de base empírica para essas medidas, não presumir que a revisão integral resolve a seleção. Avaliar a qualidade da prova separadamente.
+
+\subt{Enquadramento e limites jurídicos}
+A minuta acrescenta dispositivos à Lei de Responsabilidade Fiscal e preserva o relatório do art. 45. A decisão de adequação e a revisão administrativa antecedem os atos de implementação. O texto não atribui a aprovação aos tribunais de contas. O aproveitamento de documentos de contratação evita exigir duas vezes o mesmo levantamento.
+
+A implementação pode demandar pessoal e sistemas. Antes do protocolo, cabe verificar a iniciativa legislativa, as regras orçamentárias do exercício e a incidência do art. 113 do ADCT. Se houver criação ou alteração de despesa obrigatória, será necessária a correspondente estimativa de impacto. A simulação usa unidades abstratas e não substitui essa estimativa.
+
+\subt{Fontes primárias e reprodução}
+{\small
+\href{https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm}{\bld{Constituição Federal e ADCT}}\quad Arts. 163, I, e 165, § 9º, II, sobre finanças públicas e gestão financeira e patrimonial. ADCT, art. 113, sobre estimativa de impacto.\par
+\href{https://www2.camara.leg.br/legin/fed/leicom/2000/leicomplementar-101-4-maio-2000-351480-normaatualizada-pl.html}{\bld{Lei Complementar nº 101/2000}}\quad Arts. 8º, 9º, 16, 17, 45 e 48. Regras de programação, despesa, conservação e transparência preservadas na proposta.\par
+\href{https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp95.htm}{\bld{Lei Complementar nº 95/1998}}\quad Arts. 8º, 10 a 12. Vigência, articulação e acréscimo de dispositivos.\par
+\href{https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm}{\bld{Lei nº 14.133/2021}}\quad Arts. 11, 18 e 34, § 1º. Planejamento das contratações e consideração dos custos do ciclo de vida.\par}
+\nota{Cálculo reproduzível}{Execute \texttt{python3 verificar\_mecanismo.py}. O programa usa a biblioteca padrão, recalcula as decisões de execução e verifica as restrições de incentivo, a escolha na grade e a sensibilidade dos resultados com aritmética racional.}
+\end{document}

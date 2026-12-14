@@ -1,43 +1,52 @@
-# Modelo de proposição legislativa cidadã
+# Custeio, gestão dos ativos e manutenção essencial
 
-A [**Engenharia Legislativa Aberta**](https://tmureebe.github.io/catalogo-legislativo-brasil/) é uma iniciativa cidadã para escrever, discutir e aperfeiçoar propostas legislativas em público. Qualquer pessoa ou grupo pode usar este modelo para publicar uma **minuta** (uma versão preliminar do texto legislativo) e convidar outras pessoas a revisá-la.
+Esta é uma **proposta cidadã de projeto de lei complementar (PLP) federal** em fase de rascunho. A minuta propõe alterar a Lei de Responsabilidade Fiscal (LRF).
 
-Você mantém **uma proposta por repositório** na sua conta do GitHub. Ali ficam o texto, o histórico das versões e as discussões. Você decide quais sugestões incorporar.
+[**Leia a minuta e a justificação**](texto.md) · [PDF](docs/minuta/PLP_sustentabilidade.pdf) · [ODT editável](docs/minuta/PLP_sustentabilidade.odt) · [Estudos e cálculos](docs/estudos/README.md)
 
-Para que os leitores encontrem propostas de diferentes autores em uma só busca, o **Catálogo Legislativo Brasil** reúne as fichas das minutas e aponta para o texto integral em cada repositório. A participação no catálogo é opcional.
+## Ementa proposta
 
-**[Criar minha primeira proposta pelo navegador](docs/guia.md)** · [Pesquisar propostas no catálogo](https://tmureebe.github.io/catalogo-legislativo-brasil/#consulta)
+Altera a Lei Complementar nº 101, de 4 de maio de 2000, para disciplinar a avaliação do custeio de investimentos e serviços públicos, a gestão dos ativos ao longo de sua vida útil e a proteção da manutenção essencial.
 
-## Como a colaboração funciona na prática
+| Campo | Informação |
+| --- | --- |
+| Autoria | tmureebe |
+| Tema | Finanças públicas |
+| Tipo | Projeto de lei complementar |
+| Esfera | Federal |
+| Situação | Rascunho |
+| Localidade | Brasil — âmbito nacional |
 
-Na [minuta de exemplo](texto.md), o art. 1º propõe que o município divulgue os horários e serviços das bibliotecas públicas. Imagine que uma moradora queira saber onde consultar essas informações.
+## Por que esta proposta foi criada
 
-- Em **Issues**, ela pode abrir uma discussão sobre os canais de divulgação.
-- Em uma **pull request**, pode sugerir que o artigo especifique “no site da prefeitura e na entrada de cada biblioteca”. Se a sugestão for aceita, qualquer pessoa poderá comparar a nova redação com a anterior no histórico.
-- Com **Fork**, ela pode criar uma cópia vinculada à original e desenvolver uma alternativa. Essa versão também pode ter uma entrada própria no catálogo.
+Uma prefeitura pode ter dinheiro para comprar um ônibus escolar e ainda assim não conseguir pagar o motorista, o combustível e as revisões de uma nova linha. Se o dinheiro sair da manutenção da frota em uso, os alunos das rotas atuais também podem ficar sem transporte.
 
-## Como publicar sua proposta
+A minuta separa duas decisões. Para substituir um ônibus, a prefeitura compararia o custo da troca com o de manter o veículo em circulação. Para abrir uma rota, demonstraria como pagar as despesas adicionais sem comprometer as linhas existentes.
 
-1. Selecione **Use this template → Create a new repository** e crie um repositório público na sua conta.
-2. Na sua cópia, substitua o exemplo em [`texto.md`](texto.md) pelo título, pelos artigos e pela justificação da sua proposta.
-3. No [gerador de fichas](https://tmureebe.github.io/catalogo-legislativo-brasil/gerador.html), preencha ou importe o título, a ementa (resumo da medida), a autoria, o tema, o tipo, a esfera e a situação. Substitua a ficha de exemplo em [`proposicao.json`](proposicao.json) pela ficha gerada, mantendo o arquivo ao lado de `texto.md` na raiz do repositório.
-4. Use [`README.modelo.md`](README.modelo.md) para substituir este `README.md` por uma apresentação do problema e das medidas que você propõe.
-5. Confira a validação em **Actions → Validar proposição**. Para participar do catálogo, adicione o tópico `proposicao-legislativa-br` em **About → Topics**.
+## O que a proposta prevê
 
-O [guia ilustrado](docs/guia.md) detalha cada etapa. Cada *commit* registra uma versão que você pode consultar em **History**.
+- **Calcular o custo de funcionamento antes da aprovação.** O ente público estimaria as despesas ao longo da vida útil do bem e demonstraria quanto ainda pode gastar a cada ano, descontados os compromissos já assumidos e a manutenção essencial.
+- **Ajustar a revisão ao risco.** Uma reposição rotineira de baixo risco poderia ter registro simplificado. Projetos de alto risco ou cuja falha ameace um serviço essencial exigiriam revisão técnica individual e independente.
+- **Proteger a manutenção essencial.** Antes de destinar recursos da manutenção essencial a uma expansão discricionária, o ente teria de demonstrar que há verba suficiente para conservar o patrimônio e manter os serviços críticos.
+- **Acompanhar o serviço prestado.** Os responsáveis publicariam indicadores como a frequência e a duração das interrupções. Se uma meta de continuidade fosse descumprida ou houvesse deterioração relevante, teriam até 30 dias para divulgar um plano de correção. As medidas urgentes seriam imediatas.
+- **Apoiar os municípios e avaliar os efeitos da lei.** A União ofereceria ferramentas de cálculo, dados de custos e capacitação. A cada quatro anos, avaliaria também o tempo de análise e o abandono de projetos.
 
-## Como o catálogo reúne as propostas
+## Texto e participação
 
-O catálogo procura periodicamente repositórios públicos com o tópico e verifica os arquivos segundo [critérios técnicos públicos](https://tmureebe.github.io/catalogo-legislativo-brasil/criterios.html), sem avaliar o mérito político da proposta. Após a indexação pelo GitHub e a coleta, a ficha pode ser encontrada por tema, tipo, esfera, autoria e situação. O resultado leva à versão exata do texto consultada no seu repositório.
+- Consulte o [texto integral e a justificação](texto.md), o [arquivo LaTeX](docs/minuta/PLP_sustentabilidade.tex) e a [ficha da proposição](proposicao.json).
+- Veja o [guia de leitura por artigo e página](docs/minuta/README.md), com os pontos para revisão legislativa. A minuta ainda não inclui estimativa de impacto fiscal.
+- Use a aba [Issues](https://github.com/tmureebe/PLP-manutencao-obrigatoria/issues) para discutir um dispositivo ou os cálculos. Para sugerir outra redação, envie uma [pull request](https://github.com/tmureebe/PLP-manutencao-obrigatoria/pulls).
 
-Para sair do catálogo, remova o tópico. A mudança aparece após a atualização do índice e o texto continua no seu repositório. O [código do catálogo](https://github.com/tmureebe/catalogo-legislativo-brasil) é aberto, o que permite criar catálogos independentes a partir das mesmas propostas.
+## Estudos de teoria dos jogos
 
-**A inclusão no catálogo não inicia a tramitação legislativa.** A autoria e a situação são autodeclaradas. A apresentação formal da proposta segue as regras da casa legislativa competente.
+**Os estudos examinam redações anteriores.** O artigo e a solução numérica tratam da primeira minuta. A nota técnica analisa a alternativa que serviu de base à consolidação. As simulações e as referências aos artigos correspondem a essas versões.
 
-## Validação e licença
+| Estudo em PDF | Questão examinada |
+| --- | --- |
+| [Expansão e manutenção de ativos e serviços públicos](docs/estudos/PLP_formalizacao_teoria_dos_jogos.pdf) | Em que condições reservar recursos para manutenção aumenta ou reduz o bem-estar da população? |
+| [Quando a expansão é aprovada?](docs/estudos/PLP_solucao_teoria_dos_jogos.pdf) | Como as decisões do proponente e de quem aprova o orçamento afetam a chance de expansão no exemplo numérico? |
+| [Como selecionar projetos que o ente consegue manter](docs/estudos/Nota_mecanismo.pdf) | Quando a revisão prévia desestimula a omissão de custos e compensa a despesa de verificar as propostas? |
 
-O arquivo [`schema.json`](schema.json) define os campos e valores aceitos na versão 1 da ficha. Compare a [ficha do projeto de lei sobre bibliotecas](proposicao.json) com a [ficha de uma proposta de emenda à Constituição (PEC)](docs/exemplo-pec.json). O validador também aceita a denominação “Proposta de emenda” usada nas fichas antigas de PEC.
+Os [arquivos LaTeX e programas em Python](docs/estudos/README.md) permitem reproduzir os cálculos. Para validar a ficha e o texto segundo o modelo do [Catálogo Legislativo Brasil](https://tmureebe.github.io/catalogo-legislativo-brasil/), execute `python3 validar.py` na raiz do repositório.
 
-Para executar a mesma verificação do GitHub Actions no seu computador, rode `python3 validar.py` na pasta do repositório.
-
-O material do modelo usa a licença [Apache 2.0](LICENSE). Ao criar sua própria proposição, identifique a licença que deseja aplicar ao seu texto.
+**Licença** — A [Apache 2.0](LICENSE) cobre o modelo e sua infraestrutura. A licença específica da minuta e dos estudos permanece a definir.

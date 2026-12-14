@@ -1,0 +1,1017 @@
+% !TeX program = pdflatex
+% Compilar três vezes com pdfLaTeX. A bibliografia está no próprio arquivo.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{newpxtext,newpxmath}
+\let\openbox\relax
+\usepackage{amsthm}
+\newtheoremstyle{resultado}{8pt}{5pt}{\normalfont}{}{\bfseries}{.}{.45em}{}
+\theoremstyle{resultado}
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicao}{Proposição}
+\newtheorem{corolario}{Corolário}
+\newtheorem{lema}{Lema}
+\newcommand{\difW}{\Delta W}
+\newcommand{\prova}{\begin{proof}[Demonstração]}
+\newcommand{\fimprova}{\end{proof}}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=24mm,right=24mm,
+            headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,caption}
+\usepackage{titlesec,fancyhdr,xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+\setlength{\bibsep}{5pt}
+\renewcommand{\bibsection}{\section*{Referências}\pdfbookmark[1]{Referências}{ref}}
+\definecolor{link}{HTML}{233F58}
+\hypersetup{pdftitle={Expansão e manutenção de ativos e serviços públicos},
+ pdfsubject={Análise de uma proposta de alteração da Lei de Responsabilidade Fiscal},
+ pdflang={pt-BR},colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Expansão e manutenção de ativos e serviços públicos}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex minus .2ex}{.65ex}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,skip=6pt}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\footnotesep}{10pt}
+\setlength{\skip\footins}{14pt plus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\linespread{1.00}
+\raggedbottom
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Ltot}{L^{\mathrm{tot}}}
+\newcommand{\custo}{\mathcal K}
+\newcommand{\vazio}{\varnothing}
+\newcommand{\disp}{\mathrm{Disp}}
+\begin{document}
+\thispagestyle{plain}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Expansão e manutenção de ativos e serviços públicos}{titulo}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries Expansão e manutenção de ativos\\ e serviços públicos\par}
+\vspace{6pt}
+{\large\itshape Análise de uma proposta de alteração da Lei de Responsabilidade Fiscal\par}
+\end{center}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}
+\item\small
+\textbf{Resumo.} Um governo pode ter recursos para comprar ônibus e ainda assim enfrentar dificuldades para manter as linhas em operação. Estudamos uma minuta de projeto de lei complementar que propõe alterar a Lei de Responsabilidade Fiscal brasileira para que o governo estime os custos futuros de uma expansão e reserve recursos para conservar o que já existe. Demonstramos que a mudança pode elevar ou reduzir o bem-estar. Essa inversão pode ocorrer mesmo quando cada regra conduz a uma única decisão de compra. Quando a reserva impede a compra, o resultado depende do valor do serviço que deixa de ser oferecido. Quando há recursos para comprar, importa saber se a fiscalização consegue distinguir uma previsão enganosa de uma despesa imprevista. Identificamos condições para que a declaração de custos altere a seleção das propostas e calculamos quando o benefício dessa seleção cobre o custo dos estudos.
+
+\smallskip
+\textit{Palavras-chave}\enspace Finanças públicas, manutenção de ativos, teoria dos jogos.
+\end{list}
+
+\section{Introdução}
+
+Considere um município em que a própria prefeitura opera os ônibus urbanos. Em algumas linhas, os passageiros já esperam mais tempo entre as viagens porque há veículos parados na oficina. Em dois bairros, o ônibus ainda não passa. Para atendê-los, a secretaria municipal de transportes propõe comprar dez ônibus e abrir uma nova linha.
+
+A prefeitura dispõe de recursos para a compra, mas o orçamento anual para operar e manter a frota permanecerá o mesmo. Parte do dinheiro que hoje sustenta as linhas existentes terá de pagar motoristas, combustível e peças para os ônibus novos. Quantas viagens a prefeitura conseguirá manter nas linhas que já atendem à população?
+
+Nesse exemplo, os ônibus são \emph{ativos públicos}, bens que o governo utiliza para prestar um serviço. As linhas que já funcionam e os veículos que as atendem formam a \emph{rede existente}. Chamaremos de \emph{projeto de expansão} a proposta de comprar os dez ônibus e abrir a nova linha. A compra é um gasto inicial. As despesas que se repetem para operar e manter os veículos compõem o \emph{custeio} do serviço.
+
+É essa distinção entre comprar e manter que motiva o projeto de lei complementar (PLP) aqui analisado. Trata-se de uma minuta de 2026, sem numeração, que pretende levar os governos a avaliar se poderão sustentar um novo serviço e preservar o atendimento que já oferecem \citep[art.~1º e justificação]{minuta}. A minuta propõe alterar a Lei de Responsabilidade Fiscal (LRF), que estabelece regras para as finanças da União, dos estados, do Distrito Federal e dos municípios \citep[art.~1º]{lrf}.
+
+Se as regras propostas estivessem em vigor, a secretaria teria de apresentar um estudo sobre o custo de operar e manter a nova linha. Ao preparar o orçamento, a prefeitura teria de avaliar quanto reservar para conservar a frota atual. Depois de iniciadas as viagens, publicaria as despesas previstas e realizadas e dados sobre o funcionamento da linha \citep[arts.~2º e 3º]{minuta}.
+
+A dificuldade está em saber quanto custará manter a nova linha. A equipe que planejou o percurso tem melhores condições de estimar o desgaste dos ônibus do que a autoridade que decide sobre a compra. Parte dessa informação é \emph{privada}, pois só a equipe tem acesso a ela. Uma previsão baixa pode refletir as boas condições do trajeto ou o interesse da secretaria em conseguir a aprovação. E, se os gastos ficarem abaixo do previsto, talvez a oficina apenas tenha adiado reparos.
+
+O que a autoridade pode aprender com essa estimativa? O que a fiscalização conseguirá verificar depois da compra? Para estudar essas questões, recorremos à \emph{teoria dos jogos}, que investiga decisões cujos resultados dependem das escolhas de vários participantes. Um \emph{jogo} é a representação dessa interação \citep{kuhn}. Comparamos as regras atuais e as propostas, mantendo os mesmos recursos e necessidades. As Seções~\ref{sec:familia} e \ref{sec:estudo} mostram quando a reserva impede a compra e quando o estudo ajuda a selecionar os projetos.
+
+\section{O que mudaria com o projeto de lei}
+
+Pela LRF, uma ação do governo que aumente a despesa requer, em regra, uma estimativa do impacto no ano em que entrar em vigor e nos dois seguintes. O responsável deve ainda declarar a compatibilidade da despesa com o orçamento e o planejamento do governo \citep[art.~16]{lrf}. A minuta acrescentaria um \emph{estudo de sustentabilidade fiscal-operacional}, que avalia o custo de manter o serviço ao longo de sua vida útil \citep[art.~2º, art.~16-B proposto]{minuta}. No exemplo, a secretaria estimaria os gastos desde a compra dos ônibus até a retirada de circulação.
+
+\subsection{Quando seria preciso apresentar um estudo}
+
+O critério jurídico de \emph{relevância} determina quando exigir o estudo. Em regra, são relevantes os investimentos que geram despesas contínuas e os serviços permanentes que exigem gastos adicionais. Na mobilidade urbana, a relevância é obrigatória, independentemente do valor. A nova linha se enquadra nesse caso \citep[art.~2º, art.~16-A proposto]{minuta}.\footnote{O §~2º do art.~16-A proposto também abrange saúde, educação, segurança pública, saneamento básico, defesa civil, infraestrutura logística, riscos a serviços essenciais, à segurança ou ao patrimônio, sistemas estruturantes e certas formas de financiamento com obrigações futuras.}
+
+Quando a relevância é apenas presumida, o órgão interessado pode pedir a classificação como não relevante. A exceção requer justificativa técnica, aprovação formal e divulgação pública. A lei de diretrizes orçamentárias (LDO), que orienta a preparação do orçamento, fixaria os critérios de avaliação e o método do estudo \citep[art.~2º, arts.~16-A e 16-C propostos]{minuta}.
+
+Chamamos de \emph{instrução} a reunião dos documentos que fundamentam o pedido. Se o estudo for obrigatório e faltar, a prefeitura em regra não poderá autorizar nem contratar a compra \citep[art.~2º, art.~16-B proposto]{minuta}.
+
+\subsection{O que teria prioridade no orçamento}
+
+Suponha que o município esteja construindo um terminal de ônibus. A obra é um \emph{projeto em andamento}. A compra dos dez ônibus, se introduzida no orçamento como iniciativa própria, será um \emph{novo projeto}. Ambos concorrem por recursos com a conservação da frota atual.
+
+Pelo art.~45 da LRF, antes de incluir novos projetos no orçamento, o governo já deve atender adequadamente aos projetos em andamento e prever as despesas de conservação do patrimônio público \citep[art.~45]{lrf}. A minuta acrescentaria a manutenção essencial dos bens e serviços críticos. Consideramos \emph{crítico} um bem ou serviço cuja falha comprometa um atendimento essencial, a segurança ou a preservação do patrimônio. A LDO passaria a definir quando a \emph{dotação}, o valor reservado no orçamento para uma finalidade, seria suficiente \citep[art.~3º]{minuta}.
+
+Reservar dinheiro para peças antecede a \emph{execução}, aqui entendida como o gasto efetivo. Hoje, o Executivo deve informar o Legislativo sobre as prioridades do art.~45 até a data de envio do projeto de LDO \citep[art.~45, parágrafo único]{lrf}. A minuta substituiria o parágrafo que exige esse relatório prévio. Em outro artigo, exigiria a publicação, ao menos anual, de um \emph{demonstrativo} com previsões, gastos e dados sobre o serviço prestado \citep[arts.~2º e 3º]{minuta}.
+
+\section{Uma introdução à teoria dos jogos}\label{sec:introjogos}
+
+Se a prefeitura quisesse apenas estimar o consumo de combustível dos dez ônibus, poderia começar pela distância percorrida e pelo rendimento dos motores. A questão muda quando a equipe que fornece a estimativa quer que a compra seja aprovada. Que previsão ela apresentará se acreditar que uma despesa alta levará à recusa? E como a autoridade deve interpretar uma previsão baixa, sabendo que a equipe tem esse interesse?
+
+Uma decisão é \emph{estratégica} quando a melhor escolha para quem decide depende também do que os outros farão. É essa dependência que a teoria dos jogos nos ajuda a estudar. Em um jogo, chamamos de \emph{jogador} cada participante a quem atribuímos uma decisão \citep[cap.~6]{karlin}. Uma secretaria inteira pode ser um jogador. Já os passageiros, embora diretamente afetados, não tomam decisões no modelo. O atendimento que recebem é um dos critérios pelos quais avaliamos o resultado.
+
+\subsection{Quem decide e em que ordem}
+
+A secretaria apresenta o estudo. Quem decide sobre a compra e distribui os recursos é a \emph{autoridade orçamentária}. Depois, o gestor da frota decide quanto gastar. Por fim, o órgão de controle pode investigar a previsão inicial. Como as decisões se sucedem no tempo, o jogo é \emph{dinâmico} \citep{kuhn}.
+
+Uma \emph{árvore de decisão} mostra as escolhas possíveis a cada passo \citep[p.~115]{karlin}. A Figura~\ref{fig:decisoes} representa as duas primeiras decisões, supondo que haja recursos para a compra e que a documentação esteja completa.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+  ramo/.style={draw=link!85,line width=.7pt},
+  acao/.style={font=\small\itshape,fill=white,inner sep=2pt},
+  ator/.style={font=\small\bfseries,text=link,align=center}]
+\node[ator,anchor=east] at (-.16,0) {Secretaria de\\transportes};
+\draw[ramo] (0,0) -- (4.25,1.17) node[acao,midway,sloped,above] {Declara custo baixo};
+\draw[ramo] (0,0) -- (4.25,-1.17) node[acao,midway,sloped,below] {Declara custo alto};
+\fill[link] (0,0) circle (2.4pt);
+\foreach \altura in {1.17,-1.17}{
+  \node[ator] at (5.65,\altura) {Autoridade\\orçamentária};
+  \fill[link] (4.25,\altura) circle (2.4pt);
+  \draw[ramo] (7.06,\altura) -- (10.0,{\altura+.59}) node[acao,midway,sloped,above] {Aprova};
+  \draw[ramo] (7.06,\altura) -- (10.0,{\altura-.59}) node[acao,midway,sloped,below] {Recusa};
+  \node[anchor=west] at (10,{\altura+.59}) {Compra dos ônibus};
+  \node[anchor=west] at (10,{\altura-.59}) {Sem compra};
+}
+\end{tikzpicture}
+\captionof{figure}{Da estimativa à decisão de compra. A leitura começa à esquerda. Em todos os caminhos, a prefeitura ainda terá de decidir quanto gastar com os ônibus que já possui.}\label{fig:decisoes}
+\end{minipage}
+\end{center}
+
+Considere o primeiro caminho da figura, de cima para baixo. A secretaria declarou um custo baixo e a autoridade aprovou a compra. Aprovar foi uma \emph{ação}, uma escolha em uma situação concreta. Já uma \emph{estratégia} é um plano que especifica o que fazer em cada situação possível, inclusive nas que não chegaram a ocorrer \citep{kuhn}.
+
+Para ver a diferença, imagine duas prefeituras. Na primeira, a autoridade aprovaria a compra qualquer que fosse a previsão. Na segunda, só aprovaria se o custo declarado fosse baixo. Diante de um estudo de custo baixo, observaríamos a mesma ação nas duas cidades. Mas só na segunda a secretaria aumentaria suas chances de aprovação ao declarar um custo menor. Essa vantagem cria um \emph{incentivo} para subestimar a despesa.
+
+\subsection{O que se pode aprender com um estudo}
+
+A secretaria conhece a previsão dos técnicos. A autoridade recebe a declaração da secretaria, mas não tem acesso direto à previsão original. Por isso, decide com \emph{informação incompleta} \citep{harsanyi}. As probabilidades que atribui às possíveis previsões dos técnicos exprimem sua \emph{crença} sobre o custo da linha \citep{kreps}.
+
+Imagine cem pedidos de abertura de linhas, todos com as mesmas informações públicas sobre o trajeto. Em metade deles, os técnicos preveem custo alto. Antes de ler o estudo de um pedido escolhido ao acaso, a chance de custo alto é, portanto, de uma em duas.
+
+\begin{center}
+\begin{minipage}{.95\linewidth}
+\captionof{table}{Previsões técnicas e declarações enviadas à autoridade em cem pedidos fictícios}\label{tab:pedidos}
+\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Previsão dos técnicos & Declara custo baixo & Declara custo alto & Total\\
+\midrule
+Custo baixo & 40 & 10 & 50\\
+Custo alto & 10 & 40 & 50\\
+\midrule
+Total & 50 & 50 & 100\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Agora a autoridade lê o estudo e encontra uma declaração de custo baixo. Na Tabela~\ref{tab:pedidos}, há cinquenta pedidos com essa declaração. Em dez deles, os técnicos esperam custo alto. A chance de custo alto passa de uma em duas para uma em cinco. Essa forma de rever uma probabilidade à luz de uma informação nova é a \emph{regra de Bayes} \citep{kreps}.
+
+\clearpage
+\subsection{Como saber se as escolhas são compatíveis}
+
+Para a secretaria, a aprovação de uma linha prometida aos moradores pode ter valor por si só. Para o gestor da frota, podem pesar mais os recursos que sobrarão para consertos. Chamamos de \emph{utilidade} o número que representa o valor que um jogador atribui a um resultado \citep{harsanyi}. Quanto mais ele prefere o resultado, maior é esse número.
+
+Sob incerteza, comparamos as alternativas pela \emph{utilidade esperada}, uma média que dá mais peso aos resultados mais prováveis. Suponha que a compra valha quatro pontos para a autoridade se o custo for baixo e menos um se for alto. Entre os pedidos que declaram custo baixo, quatro em cada cinco rendem quatro pontos e o quinto representa uma perda de um ponto. A média é $(4+4+4+4-1)/5=3$ pontos. A autoridade compara esse valor ao que atribui à recusa.
+
+Uma \emph{melhor resposta} é uma escolha que oferece a maior utilidade esperada, dadas as informações disponíveis e as estratégias dos demais \citep{karlin}. O momento da escolha importa. A secretaria pode esperar que toda declaração de custo baixo leve a uma investigação. Mas, quando for decidir, o órgão de controle já terá visto os gastos da oficina. Ainda valerá a pena investigar?
+
+Um \emph{equilíbrio sequencial} reúne estratégias e crenças que satisfazem duas condições \citep{kreps}. Em cada etapa, mesmo diante de um pedido inesperado, nenhum jogador ganha ao mudar sozinho seu plano dali em diante. Além disso, as crenças devem ser compatíveis com as informações disponíveis e com a maneira como os participantes agem. Na Tabela~\ref{tab:pedidos}, a secretaria declarou custo baixo em dez dos cinquenta pedidos com previsão alta. Para saber se essa frequência poderia ocorrer em equilíbrio, seria preciso verificar se as chances de aprovação e o risco de uma investigação justificariam essa escolha para quem fez o pedido.
+
+Mesmo em equilíbrio, os passageiros podem enfrentar longas esperas. Por isso, avaliamos separadamente o efeito das escolhas sobre a população.
+
+\subsection{Como ler as fórmulas a seguir}
+
+Usaremos a letra $x$ para registrar a decisão sobre a compra. Ela vale 1 se houver aprovação e 0 se houver recusa. Se os dez ônibus custam juntos uma quantia $K$, a despesa de aquisição é o produto $Kx$. Com a compra, ela vale $K$. Sem a compra, vale zero.
+
+Um \emph{índice}, escrito abaixo e à direita de uma letra, pode identificar o ano a que um valor se refere. Por exemplo, $B_0$ representa o orçamento do ano da decisão e $B_1$ o do ano seguinte. O símbolo $\sum$ indica uma soma. Na primeira fórmula da Seção~\ref{sec:pedidos}, por exemplo, ele reúne as despesas desde o primeiro até o último ano de operação da nova linha.
+
+Cada fórmula responde a uma pergunta. Uma \emph{restrição orçamentária} delimita o que a prefeitura pode fazer com o dinheiro disponível. A utilidade expressa o que cada participante prefere. As condições de equilíbrio permitem verificar se os planos são compatíveis entre si. Aplicaremos essas ideias à mesma decisão de compra sob as regras atuais e sob as regras propostas.
+
+\section{A decisão de ampliar um serviço público}\label{sec:expansao}
+
+O modelo examina uma proposta de expansão por vez. Se a proposta for recusada, o governo continua a prestar o serviço existente. Usamos $k$ para distinguir os dois conjuntos de regras, ou \emph{regimes}. O jogo $\Gamma_k$ segue a LRF vigente se $k=0$ e a minuta plenamente implementada se $k=1$.\footnote{A minuta prevê aplicação dos arts.~16-B e 16-C aos atos autorizados após 180 dias da publicação e prazo de dois anos para implantação do demonstrativo \citep[arts.~4º a 6º]{minuta}.} Supomos atendidas as demais exigências fiscais aplicáveis \citep[arts.~5º, §~5º, 16 e 17]{lrf}.
+
+Atribuímos uma letra a cada um dos quatro jogadores da Seção~\ref{sec:introjogos}. A secretaria de transportes é a \emph{unidade proponente} ($P$). Ela decide se apresenta a proposta e que documentos envia. Reunimos em uma \emph{autoridade orçamentária} ($O$) as decisões de autorizar a compra e distribuir os recursos. O \emph{gestor} ($G$) administra a frota e decide quanto gastar. Por fim, o \emph{órgão de controle} ($C$) decide se vale a pena investigar as informações fornecidas pela secretaria.
+
+\subsection{O que a secretaria sabe antes de apresentar o pedido}
+
+O \emph{tipo} do projeto é o perfil de custo de manutenção que a equipe técnica prevê antes da compra \citep{harsanyi}. Uma avaria inesperada meses depois não altera o que a equipe sabia ao elaborar o pedido.
+
+Representamos essa incerteza por um sorteio. A \emph{Natureza}, nome dado ao mecanismo que realiza os sorteios do jogo, escolhe o tipo $\theta$, de custo baixo ($L$) ou alto ($H$). A probabilidade do tipo alto é $\pi$, com $0<\pi<1$. Só $P$ observa o resultado.
+
+Todos recebem, porém, uma informação inicial, o \emph{sinal público} $s$. Pode ser um dado sobre as condições das vias. Denotamos por $p_k(s\mid\theta)$ a probabilidade do sinal $s$ dado o tipo $\theta$ no regime $k$. A barra vertical indica a condição conhecida. Há um número finito de sinais e todos conhecem essas probabilidades. Em $\Gamma_0$, o sinal inclui informações do relatório previsto no art.~45 da LRF.
+
+\subsection{O que a secretaria pode pedir}\label{sec:pedidos}
+
+A aplicação das regras propostas depende de duas questões. A ampliação requer a inclusão de um novo projeto no orçamento? Ela se enquadra obrigatoriamente entre as iniciativas relevantes? Para representar as respostas, usamos \emph{indicadores}, variáveis que valem 1 para uma resposta afirmativa e 0 para uma negativa. Usamos $n$ para a primeira pergunta e $M$ para a segunda. Uma ampliação do transporte urbano dentro de um projeto já orçado, por exemplo, pode ter $n=0$ e $M=1$.
+
+Se $M=0$, a unidade pode solicitar a classificação como não relevante ($N$), como no Apêndice~\ref{ap:exemplo}. Para fundamentar o pedido, deve demonstrar que a despesa, o risco e o impacto fiscal e operacional são pequenos e que não há obrigação relevante de custeio continuado \citep[art.~2º, art.~16-A, §~3º, proposto]{minuta}. O indicador $b_\theta$ registra se esses critérios são atendidos. Combinamos as duas condições no indicador $J_\theta=(1-M)b_\theta$, que vale 1 se há fundamento para o pedido. A documentação pode parecer regular mesmo quando $J_\theta=0$.
+
+A escolha dos documentos que a secretaria envia pode revelar algo sobre o custo previsto. Chamamos essa transmissão de informação de \emph{sinalização} \citep{spence}. A \emph{mensagem} $r$ é a escolha de $P$ após observar o tipo e o sinal público. Em ambos os regimes, $\vazio$ indica desistência. Se apresentar a proposta sob a LRF atual, a secretaria envia a documentação usual ($B$). Sob a minuta, pode declarar um custo $z$, baixo ou alto, em um estudo completo $F_z$. O estudo de custo baixo é $F_L$ e o de custo alto, $F_H$. A declaração pode divergir do tipo verdadeiro.
+
+Para calcular o custo, separamos os bens já em uso daqueles que o governo pretende adquirir. O índice $j$ identifica cada grupo, que tratamos como um único ativo. No exemplo, $j=0$ identifica a frota atual e $j=1$ os dez ônibus novos. O índice $t$ conta os anos a partir da decisão ($t=0$). Se aprovada, a nova linha opera do ano 1 ao ano $T$. Adotamos pelo menos quatro anos de operação, com $T$ definido pela vida útil projetada ou pelo prazo técnico previsto na LDO.
+
+Para cada ativo e ano, $o_{jt}$ é o custo de operação e $\mu_{jt}$ a previsão de manutenção. No estudo da expansão, a manutenção declarada depende de $z$. O custeio anual previsto $\widehat c_{zt}$ soma operação e manutenção. Para obter o custo total $\widehat V_z$ a preços constantes, somamos o custo inicial $K$, o custeio e as demais despesas anuais $u_t$, como reposição e retirada de circulação. Assim,
+\[
+ \widehat c_{zt}=o_{1t}+\mu_{1t}(z),\qquad
+ \widehat V_z=K+\sum_{t=1}^T(\widehat c_{zt}+u_t).
+\]
+O estudo detalha o ano de entrada em operação e os três seguintes. Mantemos fixos a finalidade, os responsáveis, os riscos, os indicadores de desempenho e a compatibilidade com o orçamento \citep[art.~2º, art.~16-B, §§~1º e 2º, proposto]{minuta}.
+
+Para compras de pequeno valor, de baixa complexidade ou de reposição rotineira sem ampliar a capacidade, a LDO pode admitir estudo simplificado ($S_z$) ou dispensa de procedimento ($\disp$). No modelo, a dispensa preserva a classificação de relevância \citep[art.~2º, art.~16-C, IV, proposto]{minuta}.
+
+O indicador $e$ registra se há calamidade pública, emergência em saúde pública, risco concreto à continuidade de serviço essencial ou risco à segurança de pessoas e bens. Se $e=1$, cabe pedir o adiamento do estudo ($D$) por até 180 dias do ato ou da formalização do ajuste \citep[art.~2º, art.~16-B, §§~4º e 5º, proposto]{minuta}. Se aprovado o pedido, supomos que, após o gasto inicial e antes da entrada em operação, $P$ publique $F_L$ ou $F_H$, ou deixe o prazo vencer.
+
+\subsection{A autorização da compra e o orçamento da frota atual}
+
+Após observar $s$ e $r$, a autoridade escolhe o indicador de aprovação $x$ e a dotação inicial para o serviço existente. Denotamos por $d_{jt}$ a dotação do ativo $j$ no ano $t$. A escolha inicial é, portanto, o par $(x,d_{00})$. Ao aprovar um pedido $N$, a autoridade também aceita a justificativa e a torna pública. Não há reapresentação no mesmo ano.
+
+Considere novamente o terminal em construção. Se os projetos já iniciados exigem $F$ do orçamento inicial $B_0$, reservamos a eles $f=\min\{F,B_0\}$. O indicador $A_k(r)$ vale 1 se os documentos exigidos foram entregues e 0 em caso de desistência ou falta de documentação. A dotação mínima para conservar o serviço existente ao incluir um novo projeto é $H_k$. As escolhas devem satisfazer
+\begin{align}
+ x&\leq A_k(r),\qquad f+d_{00}+Kx\leq B_0,\qquad d_{00}\geq0, \label{eq:orc}\\
+ nx=1&\quad\Longrightarrow\quad f=F\quad\text{e}\quad d_{00}\geq H_k . \label{eq:piso}
+\end{align}
+A restrição \eqref{eq:orc} impede a autorização sem os documentos exigidos ou sem recursos para a compra. Pela condição \eqref{eq:piso}, se a compra exigir um novo projeto, é preciso reservar tudo o que a obra do terminal exige naquele ano. Além disso, a reserva para a frota atual deve cobrir a conservação do patrimônio ($H_0$) e, sob a minuta, também a manutenção essencial do serviço crítico, sem contar despesas em duplicidade ($H_1$). Essa prioridade independe da classificação de relevância \citep[art.~3º]{minuta}.
+
+\section{Da dotação ao serviço prestado}
+
+Uma verba reservada para peças pode terminar o ano sem ter sido gasta. Representamos por $y_{jt}$ o gasto efetivo com o ativo $j$ no ano $t$. No ano da decisão, o gestor escolhe apenas $y_{00}$. O conjunto de ativos em operação, $\mathcal J_t$, contém inicialmente só a frota atual. Do ano 1 em diante, também inclui os ônibus novos se a compra tiver sido aprovada. Assim, $\mathcal J_0=\{0\}$ e $\mathcal J_t=\{0,\ldots,x\}$ para $t\geq1$.
+
+A partir do ano 1, $B_t$ é o orçamento disponível após descontar os compromissos com projetos em andamento. Supomos que $u_t\leq B_t$ e que os recursos não gastos possam financiar outras despesas. Denotando por $S_t$ o saldo livre de cada ano, temos
+\begin{equation}
+ \sum_{j\in\mathcal J_t}d_{jt}+xu_t\leq B_t,\qquad
+ S_t=B_t-xu_t-\sum_{j\in\mathcal J_t}y_{jt},\qquad
+ S_0=B_0-f-Kx-y_{00}. \label{eq:saldo}
+\end{equation}
+A cada ano, a autoridade fixa as dotações antes de conhecer a necessidade de manutenção $m_{jt}$. O gestor já a conhece quando decide quanto gastar. Dotações e gastos são inteiros não negativos. A diferença entre a necessidade e a previsão técnica $\mu_{jt}(\theta)$ é o \emph{choque} $\xi_{jt}$, como uma avaria inesperada. Só a previsão dos ônibus novos depende do tipo verdadeiro. Após a dotação, a Natureza sorteia os choques, de média zero e distribuição finita conhecida, independentes entre si, do tipo e do sinal.
+
+O \emph{passivo de manutenção} $L_{jt}$ é o custo dos consertos pendentes no início do ano. A frota atual pode começar com reparos em atraso ($L_{00}\geq0$). A nova começa sem pendências ($L_{11}=0$). O gasto necessário para operar e pôr os reparos em dia é $N_{jt}$. Para contar apenas o que sobra após pagar a operação, usamos a parte positiva de um número $b$, definida por $[b]_+=\max\{b,0\}$. Assim,
+\begin{align}
+ m_{jt}&=\mu_{jt}(\theta)+\xi_{jt}\geq0, &
+ N_{jt}&=o_{jt}+m_{jt}+L_{jt}, \label{eq:need}\\
+ 0\leq y_{jt}&\leq\min\{d_{jt},N_{jt}\}, &
+ L_{j,t+1}&=L_{jt}+m_{jt}-[y_{jt}-o_{jt}]_+. \label{eq:state}
+\end{align}
+Se houver expansão, o gestor escolhe os gastos das duas frotas em conjunto. Em cada uma, paga primeiro a operação, de custo positivo, e aplica o excedente em reparos. Um conserto adiado permanece na fila da oficina. Já uma viagem cancelada representa uma perda definitiva para o passageiro.
+
+Chamamos de \emph{disponibilidade} $q_{jt}$ a fração do serviço que chega ao usuário. Ela depende da parcela da operação financiada e cai linearmente com o passivo até a paralisação no limite $\bar L_j>0$. Denotando por $\Ltot_t$ o custo total dos consertos pendentes ao fim do ano, temos
+\begin{equation}
+ q_{jt}=\min\{1,y_{jt}/o_{jt}\}\,[1-L_{j,t+1}/\bar L_j]_+,\qquad
+ \Ltot_t=\sum_{j\in\mathcal J_t}L_{j,t+1}. \label{eq:q}
+\end{equation}
+Para os passageiros, $q_{jt}=1$ corresponde ao serviço integral e $q_{jt}=0$ à paralisação. Pela equação \eqref{eq:q}, mesmo duas prefeituras que gastam a mesma quantia podem oferecer frequências de ônibus diferentes se uma delas acumulou mais reparos pendentes.
+
+\section{O que a fiscalização consegue verificar}\label{sec:fiscalizacao}
+
+Se a oficina gastou mais do que a secretaria previu, como distinguir uma previsão deliberadamente baixa de uma avaria inesperada? O órgão de controle precisa examinar os dados de que a secretaria dispunha na data do pedido. Essa investigação consome recursos, o que caracteriza a \emph{verificação custosa} estudada por \citet{townsend}.
+
+O demonstrativo anual proposto ofereceria ao órgão de controle uma primeira fonte de informação \citep[art.~2º, art.~48-C proposto]{minuta}. Para indicar quais dados seriam publicados, escrevemos $\ind\{\cdot\}$, que vale 1 quando a condição entre chaves se verifica e 0 caso contrário. O indicador $g$ registra se a expansão foi aprovada como relevante. Sob a minuta, $g=x\ind\{r\neq N\}$. Sob a LRF atual, $g=0$ porque não há esse demonstrativo específico.
+
+Assim, no regime proposto, a nova linha entraria no demonstrativo no ano 1. Uma iniciativa aprovada como não relevante ficaria fora da lista individual, embora a decisão fosse pública. O indicador $h_t$ vale 1 nesse ano e nos seguintes em que a LDO mantiver o acompanhamento. Já $\chi_j$ indica se o ativo é crítico e $\ell$ se há método para calcular o passivo de manutenção do setor.
+
+O demonstrativo $Y_t$ reúne dois registros. O primeiro, $Y_t^1$, identifica a expansão e informa custeio previsto, gasto e disponibilidade. Sem estudo, usa-se a estimativa administrativa $\bar c_t$ em lugar de $\widehat c_{zt}$. O segundo, $Y_t^2$, soma as pendências dos ativos críticos. Representando a ausência de registro por $\vazio$, temos
+\[
+ Y_t^1=\begin{cases}
+ (1,\widehat c_{zt},y_{1t},q_{1t}), & gh_t=1,\\
+ \vazio, & gh_t=0,
+ \end{cases}
+ \qquad
+ Y_t^2=\begin{cases}
+ \displaystyle\sum_{j\in\mathcal J_t}\chi_j L_{j,t+1}, & k\ell=1,\\
+ \vazio, & k\ell=0.
+ \end{cases}
+\]
+Supomos que o governo publique dados fiéis em formato aberto, respeitado o sigilo. Todos conhecem o sinal inicial, a decisão sobre a compra, as dotações, as publicações, o cumprimento do prazo para o estudo adiado e o resultado de eventual investigação. Além disso, $P$, $O$ e $C$ conhecem o pedido. A cada ano, $P$, $O$ e $G$ observam os gastos, a disponibilidade e as pendências de cada ativo.
+
+Antes de investigar, $C$ só conhece os dados de operação publicados em $Y_t$. Nos dois regimes, supomos que possa investigar uma única vez, ao fim do primeiro ano de operação, antes das dotações do ano seguinte. A investigação, indicada por $a=1$, custa $c_A$ e revela a todos o tipo $\theta$. A compra continua válida, mas o que se descobre pode orientar as dotações futuras. Sem investigação ou sem aprovação, $a=0$.
+
+Em propostas aprovadas, registramos a classificação indevida por $v_N$, a distorção da previsão por $v_Z$ e a falta do estudo no prazo excepcional por $v_D$. Assim,
+\[
+ \begin{aligned}
+ v_N&=x\ind\{r=N,\ J_\theta=0\},\\
+ v_Z&=x\ind\{\text{estudo entregue com }z\neq\theta\},\\
+ v_D&=x\ind\{r=D,\ \text{prazo vencido sem estudo}\}.
+ \end{aligned}
+\]
+Todos sabem se a secretaria cumpriu o prazo. A classificação indevida e a distorção só se comprovam com a investigação.
+
+\section{Preferências e bem-estar}
+
+A secretaria pode considerar a aprovação da nova linha uma conquista. Os passageiros só se beneficiam se os ônibus circularem. Por isso, distinguimos o valor do serviço para a população dos interesses de quem decide.
+
+Se $V_j$ é o benefício anual do ativo $j$ em pleno funcionamento, a soma dos benefícios efetivos no ano é $Q_t$. Cada unidade de recurso disponível para outros usos vale $\lambda$. O \emph{fator de desconto} $d$, com $0<d\leq1$, permite comparar datas. Uma unidade recebida daqui a $t$ anos vale hoje $d^t$ unidades.
+
+Para que adiar reparos além do último ano não elimine seu custo, atribuímos o valor $\tau$ a cada unidade de manutenção pendente nessa data. O valor dos serviços e dos recursos livres, trazido à data da decisão e descontado esse custo, é $\mathcal B(d)$. Logo,
+\begin{equation}
+ Q_t=\sum_{j\in\mathcal J_t}V_jq_{jt},\qquad
+ \mathcal B(d)=\sum_{t=0}^{T}d^t(Q_t+\lambda S_t)-d^T\tau\Ltot_T . \label{eq:valor}
+\end{equation}
+A compra e o custeio já reduzem o saldo em \eqref{eq:saldo}. O preparo do pedido e a investigação consomem recursos administrativos fora do orçamento da frota. A unidade paga $\kappa_r$ pela instrução mesmo em caso de recusa e mais $\kappa_{F_z}$ se entregar um estudo adiado. Contabilizamos a soma $\custo$ no ano zero. Com o fator de desconto social $\delta$, o \emph{bem-estar} $W$ mede o valor coletivo após deduzir essas despesas administrativas,
+\begin{equation}
+ W=\mathcal B(\delta)-\custo-\delta c_A a . \label{eq:W}
+\end{equation}
+Supomos nulo o custo fixo de divulgação. Se a prefeitura publica dados da nova linha, os responsáveis podem perder reputação pelas falhas do serviço. Medimos essa exposição por $R_t=gh_t(1-q_{1t})$, que vale zero sem expansão ou divulgação individual.
+
+A \emph{utilidade} $U_i$ mede o valor que o jogador $i$ atribui ao resultado. Seu fator de desconto é $\delta_i$. Ele dá peso $\omega_i$ ao valor coletivo, recebe benefício $\beta_i$ pela aprovação, atribui valor adicional $\gamma_i$ aos recursos livres e sofre custo $\rho_i$ pela exposição pública.
+
+A minuta submete a classificação da iniciativa ao exame do controle \citep[art.~2º, art.~16-A, §~5º, proposto]{minuta}. As perdas individuais por classificação indevida ($\phi_{iN}$), distorção ($\phi_{iZ}$) e atraso ($\phi_{iD}$) são hipóteses do modelo. Para $i\in\{P,O,G\}$, temos
+\begin{align}
+ U_i={}&\omega_i\mathcal B(\delta_i)+\beta_i x
+       +\gamma_i\sum_{t=0}^{T}\delta_i^t S_t
+       -\rho_i\sum_{t=1}^{T}\delta_i^t R_t \nonumber\\
+     &-\ind\{i=P\}\custo-\phi_{iD}v_D
+       -\delta_i a(\phi_{iN}v_N+\phi_{iZ}v_Z). \label{eq:Ui}
+\end{align}
+Para o controle, os pesos $\eta_N$ e $\eta_Z$ medem o valor de comprovar uma classificação indevida ou uma distorção. Como o exame ocorre no primeiro ano de operação, a utilidade do órgão é
+\begin{equation}
+ U_C=\omega_C \mathcal B(\delta_C)+\delta_C a(\eta_N v_N+\eta_Z v_Z-c_A). \label{eq:Uc}
+\end{equation}
+Os pesos e custos são finitos e não negativos. Todos conhecem as funções de utilidade, mas só a secretaria observa o tipo no início. Diante da incerteza, cada jogador procura maximizar sua \emph{utilidade esperada}, a média das utilidades dos resultados possíveis ponderada pelas probabilidades que lhes atribui \citep{harsanyi}.
+
+\section{O que as decisões revelam sobre o custo}\label{sec:informacao}
+
+No exemplo que acompanha a Figura~\ref{fig:decisoes}, duas autoridades podiam tomar a mesma decisão por razões diferentes. Para representar uma estratégia completa, precisamos distinguir as situações em que a autoridade pode adaptar sua escolha daquelas em que os dados disponíveis são os mesmos.
+
+A \emph{forma extensiva} descreve a ordem das decisões e o que cada jogador sabe ao decidir \citep{kuhn}. A sequência de sorteios e decisões até certo momento é uma \emph{história} $h$. As histórias que um jogador não distingue ao decidir formam um \emph{conjunto de informação} $I$. Admitimos \emph{memória perfeita}, ou seja, cada jogador se recorda do que soube e fez. Como o período de análise e os orçamentos são limitados e o dinheiro é contado em unidades inteiras, o número de histórias é finito.
+
+Voltemos aos cem pedidos da Seção~\ref{sec:introjogos}. Em quarenta casos, a secretaria espera poucos reparos e assim o declara. Em dez, espera muitos e declara poucos. A autoridade observa o mesmo estudo de custo baixo e os mesmos dados públicos nos dois casos. As histórias correspondentes pertencem, portanto, ao mesmo conjunto de informação.
+
+Na classificação de \citet[p.~120--121]{karlin}, uma \emph{estratégia pura} prescreve uma ação em cada conjunto de informação. Uma \emph{estratégia mista} atribui probabilidades a esses planos completos, e o jogador sorteia um deles antes do jogo. Adotamos a \emph{estratégia comportamental} $\sigma_i$, que atribui probabilidades às ações em cada conjunto de informação do jogador $i$. A autoridade pode, por exemplo, aprovar a compra com probabilidades diferentes conforme o custo declarado.
+
+O conjunto dos planos dos jogadores é o \emph{perfil de estratégias} $\sigma$. A \emph{crença} $\nu_I$ distribui probabilidades entre as histórias de $I$. Escrevemos $\nu_I(h)$ para a probabilidade da história $h$ e $\nu$ para o conjunto das crenças. Em um \emph{equilíbrio sequencial}, cada jogador escolhe a melhor continuação dadas as suas crenças, que devem ser compatíveis com o comportamento dos participantes \citep{kreps}. O Apêndice~\ref{ap:equilibrio} formaliza essas duas condições.
+
+\subsection{O que a autoridade aprende com o pedido}
+
+Após observar o sinal público, a autoridade atribui probabilidade $p$ a um custo alto de manutenção. A secretaria apresenta um estudo de custo baixo, $F_L$. Quanto isso muda a avaliação da autoridade? Para esse sinal, $f_L$ e $f_H$ indicam as probabilidades de enviar $F_L$ quando o custo é baixo e alto, respectivamente.
+
+A \emph{regra de Bayes} divide a probabilidade conjunta de custo alto e envio desse estudo pela probabilidade de recebê-lo \citep{kreps}. Se o denominador for positivo, a probabilidade atualizada $p'$ será
+\[
+ p'=\frac{p\,f_H}{(1-p)f_L+p\,f_H}.
+\]
+No exemplo dos cem pedidos, a probabilidade inicial de custo alto é $p=50\%$. A declaração de custo baixo aparece em 40 de 50 casos de custo baixo ($f_L=80\%$) e em 10 de 50 casos de custo alto ($f_H=20\%$). A fórmula dá $p'=20\%$, a mesma chance de uma em cinco que obtivemos por contagem.
+
+Se a secretaria envia o estudo de custo baixo com a mesma frequência nos dois casos, a autoridade mantém a avaliação inicial. O documento só muda a avaliação da autoridade se a decisão de enviá-lo depender do custo que a secretaria prevê.
+
+Quando a secretaria escolhe as mensagens com as mesmas probabilidades para os dois tipos, há \emph{agrupamento}. Quando nenhuma mensagem de um tipo é usada pelo outro, há \emph{separação}. Se as probabilidades diferem, mas há mensagens comuns, ocorre \emph{separação parcial} \citep[p.~9]{wolitzky}.
+
+\section{Como avaliar a mudança na lei}
+
+Para os moradores dos dois bairros, interessa saber se a nova linha entrará em operação. Para quem já depende dos ônibus municipais, importa também quantas viagens deixariam de ser feitas se a oficina passasse a atender os veículos novos. Por isso, o modelo acompanha o serviço prestado mesmo se a prefeitura recusar a compra. Há também uma segunda comparação, entre as duas regras fiscais. Uma mesma linha poderia ser aprovada sob ambas, mas operar com frequências diferentes caso a reserva para manutenção mudasse.
+
+Comparamos a probabilidade de aprovação por tipo, a diferença entre dotação e gasto, a disponibilidade de cada serviço, os reparos pendentes e o bem-estar. Sob a minuta, distinguimos também os desvios cometidos dos que a fiscalização detecta. Como as mesmas regras podem admitir vários equilíbrios, só atribuímos uma direção inequívoca a um efeito quando a diferença tem o mesmo sinal em todos os pares de equilíbrios dos dois regimes. O Apêndice~\ref{ap:exemplo} apresenta um exemplo numérico e a Seção~\ref{ap:medidas} define as medidas de comparação.
+
+Preparar um estudo custa tempo e recursos, inclusive quando a compra é recusada. A questão econômica é se o que a prefeitura aprende com a exigência justifica essa despesa e melhora o atendimento à população.
+
+\clearpage
+\section{O que uma reserva para manutenção consegue garantir}\label{sec:garantia}
+
+Uma oficina pode ter verba de sobra em janeiro e ficar sem recursos quando os ônibus começarem a quebrar em agosto. O mesmo vale entre anos. O calendário dos reparos importa.
+
+Os resultados a seguir partem do jogo das Seções~\ref{sec:expansao} a~\ref{sec:informacao}. Cada enunciado explicita suas hipóteses adicionais. Chamamos os resultados principais de \emph{teoremas}, os demais de \emph{proposições}, os que servem de apoio a uma demonstração de \emph{lemas} e as consequências diretas de \emph{corolários}.
+
+Em cada decisão, supomos que haja ao menos uma ação possível. Como o jogo é finito e há memória perfeita, existe um equilíbrio sequencial em cada regime \citep{kreps}. Ao falar em \emph{todos os pares de equilíbrios}, combinamos qualquer equilíbrio de um regime com qualquer equilíbrio do outro, sem exigir o mesmo critério de desempate.
+
+\subsection{O calendário dos reparos}
+
+Fixemos um ativo e uma sequência de dotações e necessidades de manutenção. Omitimos o índice do ativo. Seja $a_0$ o primeiro ano de uso e $\ell_0$ o passivo no início desse ano. A capacidade de pagar reparos no ano $t$ é $c_t=[d_t-o_t]_+$. Denotamos a diferença entre demanda e capacidade por $r_t=m_t-c_t$. Para incluir os reparos antigos na primeira conta, definimos $r'_{a_0}=r_{a_0}+\ell_0$ e $r'_t=r_t$ nos demais anos.
+
+\begin{proposicao}[Menor passivo possível]\label{prop:fila}
+Para qualquer conduta do gestor e todo $t\geq a_0$,
+\[
+ L_{t+1}\ \geq\ \max\left\{0,\ \max_{a_0\leq u\leq t}\ \sum_{s=u}^{t}r'_s\right\}.
+\]
+Se o passivo inicial, as demandas e os custos de operação forem inteiros e o gestor puder gastar o máximo autorizado por \eqref{eq:state}, a igualdade é atingível em todos os anos ao mesmo tempo. Nesse caso, é possível encerrar o ano $T$ sem atrasos se, e somente se, cada soma de $u$ até $T$ for não positiva.
+\end{proposicao}
+
+\prova
+No ano $t$, a oficina não pode pagar mais que $c_t$ em reparos nem consertar mais do que precisa. Logo, \eqref{eq:state} dá $L_{t+1}\geq[L_t+r_t]_+$. Com valores inteiros, o gasto máximo realiza essa atualização. É a mesma regra pela qual uma fila diminui até se esvaziar \citep{lindley}. No primeiro ano, o mínimo é $[r'_{a_0}]_+$. A cada ano seguinte, somar $r'_t$ ao máximo anterior prolonga todas as somas por mais um ano e transforma o zero anterior na soma que começa em $t$. Tomar de novo o máximo com zero conclui a indução. Um passivo inicial maior nunca reduz o resultado dessa conta. Logo, gastar menos não melhora o mínimo.
+\fimprova
+
+Por exemplo, considere dois anos sem atraso inicial. Há capacidade para dois reparos no primeiro ano e nenhuma no segundo, quando surgem os dois defeitos. A conta dos dois anos fecha, mas a do segundo ano, isoladamente, deixa dois reparos pendentes.
+
+\subsection{Quanto reservar antes de conhecer as avarias}
+
+Em um ano de operação $t\geq1$, fixe o que a autoridade sabe ao decidir. Para cada ativo $j$, seja $N^{\max}_{jt}$ a maior necessidade total $N_{jt}$ entre as situações e os choques que ainda são possíveis. Considere necessidades inteiras e todas as dotações e execuções inteiras permitidas pelo orçamento.
+
+\begin{corolario}[Serviço integral]\label{cor:integral}
+Há um plano de dotação e execução que assegura serviço integral a todos os ativos naquele ano em todas essas situações se, e somente se,
+\[
+ xu_t+\sum_{j\in\mathcal J_t}N^{\max}_{jt}\leq B_t .
+\]
+\end{corolario}
+\prova
+Por \eqref{eq:state} e \eqref{eq:q}, para ter $q_{jt}=1$ é preciso pagar a operação inteira e eliminar o passivo, ou seja, gastar exatamente $N_{jt}$. Como a dotação é anterior ao choque, cada ativo precisa de cobertura para o seu próprio máximo. Reciprocamente, basta reservar esses máximos e, depois de observadas as avarias, pagar as necessidades efetivas.
+\fimprova
+
+\clearpage
+\section{Quando o gestor prefere executar a dotação}\label{sec:gestor}
+
+A Proposição~\ref{prop:fila} mostra o que a oficina consegue fazer. Será que o gestor prefere gastar toda a verba que pode usar? No último ano, podemos responder sem prever reações futuras.
+
+Fixe um ativo $j$ e as informações do gestor no ano $T$. Sejam $D=L_{jT}+m_{jT}$ o custo dos reparos pendentes e novos e $o=o_{jT}$ o custo de operação. O gestor escolhe um gasto inteiro $y$ de zero a $w=\lfloor\min\{d_{jT},o+D\}\rfloor$, em que $\lfloor\cdot\rfloor$ arredonda para baixo.
+
+Três valores resumem os incentivos de \eqref{eq:Ui}. O ganho de passar do serviço nulo ao integral, incluído o efeito sobre a reputação, é $A=\omega_G V_j+\rho_G g h_T\ind\{j=1\}$. O benefício de eliminar uma unidade de atraso no fim do ano é $b=\omega_G\tau$. O valor de deixar uma unidade de recurso livre é $c=\omega_G\lambda+\gamma_G$. Denotamos por $f(y)$ a parte da utilidade que depende do gasto, medida em valores do último ano. Descontadas as parcelas constantes,
+\[
+ f(y)=A\min\{1,y/o\}\left[1-\frac{D-[y-o]_+}{\bar L_j}\right]_+
+       +b[y-o]_+-cy .
+\]
+
+\begin{teorema}[Três gastos a comparar]\label{teo:gestor}
+Se $o$ é inteiro positivo, $\delta_G>0$ e todos os gastos inteiros permitidos por \eqref{eq:state} podem ser escolhidos separadamente por ativo, o gestor encontra uma escolha ótima comparando apenas
+\[
+ \text{zero},\qquad \min\{o,w\},\qquad w .
+\]
+Em particular, gastar o máximo é ótimo se, e somente se, $f(w)\geq\max\{f(0),f(\min\{o,w\})\}$. Se $w$ supera estritamente os demais candidatos distintos em utilidade, todo equilíbrio exige o gasto máximo nesse ponto. Se $c>\max\{A/o,b+A/\bar L_j\}$, o único gasto ótimo é zero.
+\end{teorema}
+
+\prova
+Por \eqref{eq:state}, o gasto elimina $[y-o]_+$ unidades de atraso. Esse valor entra em \eqref{eq:q} e reduz o custo final das pendências. Substituindo em \eqref{eq:Ui} e dividindo por $\delta_G^T>0$, obtemos $f$ mais uma constante. As parcelas dos ativos se somam e não resta decisão futura. Até $o$, o passivo permanece igual a $D$, e $f$ varia em linha reta. Basta comparar as pontas desse trecho. Se $w>o$, no trecho entre $o$ e $w$ o serviço é o maior entre zero e uma expressão linear no gasto mais uma constante. Logo, $f$ é convexa nesse trecho, isto é, seu gráfico fica abaixo ou sobre a reta que liga os valores nas pontas. Nenhum valor intermediário supera as duas pontas. Como os extremos são inteiros, basta compará-los mesmo com a exigência de gasto inteiro.
+
+Antes de cobrir toda a operação, uma unidade adicional aumenta o benefício em no máximo $A/o$. Depois, ela rende no máximo $b+A/\bar L_j$. Se ambas as quantias são inferiores a $c$, cada unidade gasta reduz a utilidade.
+\fimprova
+
+\paragraph{Efeito da publicidade.}
+Fixados os custos, as pendências e a dotação, divulgar as falhas da nova linha só pode elevar $A$ ou mantê-lo constante. A maior e a menor execução ótima não diminuem. De fato, entre dois gastos, o maior entrega disponibilidade pelo menos igual. Sua vantagem sobre o menor, portanto, cresce ou fica constante quando $A$ aumenta. Se o maior era ótimo antes e o menor é ótimo depois, ambos empatam nas duas situações. Isso impede a queda de qualquer um dos extremos.
+
+Já uma dotação maior pode coexistir com gasto nulo em todos os anos. Suponha que o gestor valorize apenas os recursos livres, com $\gamma_G>0$, $\delta_G>0$ e os demais pesos de \eqref{eq:Ui} nulos. Se puder gastar zero em cada ano, essa estratégia maximiza cada saldo em \eqref{eq:saldo} após a decisão de compra. Qualquer gasto positivo reduz o saldo atual sem poder elevar os demais acima desse máximo. Logo, em todo equilíbrio o gestor deixa de executar até a dotação obrigatória.
+
+O efeito demonstrado para a publicidade só vale para a decisão final de gasto. A divulgação pode afetar também a compra e as dotações. Além disso, o teorema pressupõe liberdade para escolher quanto gastar. No Apêndice~\ref{ap:exemplo}, a execução dos dois últimos anos é fixada de antemão.
+
+\clearpage
+\section{Quando a ameaça de fiscalização é crível}\label{sec:controle}
+
+Um estudo pode conter uma previsão falsa e ainda assim produzir exatamente os registros que um estudo honesto teria produzido. Isso limita o efeito de elevar a perda que o proponente sofre quando uma distorção é descoberta.
+
+\subsection{A decisão de investigar}
+
+Seja $I$ a informação disponível ao controle depois do primeiro ano de operação. Denotamos por $p_N(I)$ e $p_Z(I)$ as probabilidades que o controle atribui, respectivamente, à classificação indevida e à distorção de custos. Para cada decisão $a$ do órgão, escrevemos $B^a_C(I)$ para a média de $\mathcal B(\delta_C)$ que ele espera obter se escolher $a$ e os demais jogadores seguirem suas estratégias. As duas contas partem das mesmas crenças antes da escolha. Isso permite avaliar até uma decisão que o controle nunca toma em equilíbrio.
+
+Com $\delta_C>0$, definimos o valor da informação revelada pela investigação, para o órgão e em unidades do ano 1, por
+\[
+ J_C(I)=\frac{\omega_C}{\delta_C}\big[B^1_C(I)-B^0_C(I)\big].
+\]
+Subtraindo as utilidades esperadas em \eqref{eq:Uc}, o ganho de investigar, nas mesmas unidades, é
+\begin{equation}
+ \eta_N p_N(I)+\eta_Z p_Z(I)+J_C(I)-c_A. \label{eq:investigar}
+\end{equation}
+Com ganho positivo, o controle investiga. Com ganho negativo, abstém-se. Na igualdade, pode escolher qualquer probabilidade de investigação. Quando $J_C(I)=0$, basta comparar o custo com a recompensa esperada pela detecção. Quando esse termo é diferente de zero, ignorá-lo pode inverter a decisão.
+
+\subsection{O que um proponente consegue esconder}
+
+Fixemos um sinal público possível nos dois tipos. Suponha que, num candidato a equilíbrio, o tipo baixo tenha probabilidade positiva de enviar $F_L$ e o alto nunca o faça. Denotamos por $\alpha>0$ a chance de aprovação desse estudo. Perguntamos se o tipo alto poderia ganhar enviando o mesmo documento.
+
+Uma vez aprovado o pedido do imitador, seja $s_*$ a probabilidade de o controle observar algo que nunca ocorre após um $F_L$ honesto aprovado. Consideramos tudo o que o controle sabe, inclusive os dados públicos e o processo administrativo. Seja $G_*$ o ganho esperado do tipo alto ao imitar, comparado com seu plano original, antes de subtrair a perda por detecção na imitação. Essa conta já inclui a chance de recusa, os custos de instrução e as consequências futuras da escolha.
+
+\begin{teorema}[Limite da fiscalização]\label{teo:fiscal}
+Se em toda informação alcançada após um $F_L$ honesto aprovado vale $J_C(I)<c_A$, uma condição necessária para sustentar o comportamento descrito é
+\begin{equation}
+ G_*\leq\delta_P\phi_{PZ}\,\alpha s_* .\label{eq:imitacao}
+\end{equation}
+Logo, se todos os registros do imitador também podem surgir com uma declaração honesta e $G_*>0$, nenhuma perda finita por distorção sustenta a separação enquanto persistirem essas hipóteses.
+\end{teorema}
+
+\prova
+Quando o controle vê um registro que ocorre com probabilidade positiva após o estudo honesto, a regra de Bayes dá probabilidade zero aos dois desvios. Pela hipótese e por \eqref{eq:investigar}, o controle não investiga. A autoridade vê o mesmo sinal e o mesmo pedido quando o tipo alto imita. Logo, a chance de aprovação continua sendo $\alpha$. Mesmo que o controle investigue todos os registros exclusivos do imitador, a probabilidade de detectá-lo é no máximo $\alpha s_*$. O ganho líquido de imitar é, portanto, pelo menos $G_*-\delta_P\phi_{PZ}\alpha s_*$. Em equilíbrio, esse valor não pode ser positivo.
+\fimprova
+
+Se $\omega_C=0$ e $c_A>0$, a condição sobre $J_C$ é automática. O resultado depende de a investigação ser uma escolha posterior. Uma regra que obrigasse a realizar exames aleatórios mudaria o jogo.
+
+\clearpage
+\section{Quem apresenta uma proposta}\label{sec:selecao}
+
+A secretaria pode deixar de apresentar o projeto se preparar o estudo for caro e a aprovação for improvável. Ao avaliar os pedidos recebidos, a autoridade precisa levar em conta que alguns projetos nem chegam à sua mesa.
+
+\subsection{Como resumir o que acontece depois da aprovação}
+
+Fixemos o sinal público. Seja $p$ a probabilidade de custo alto após esse sinal e antes de observar o pedido, com $0<p<1$. O \emph{jogo reduzido} substitui as decisões posteriores pelos ganhos que elas geram para quem propõe e para quem autoriza. Nesta seção, fazemos as seguintes hipóteses.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item A retirada é gratuita e seu ganho é zero. Os dois tipos dispõem do mesmo conjunto finito de pedidos. Cada pedido $r$ custa $\kappa_r>0$, inclusive se for recusado. Recusar dá ao proponente o mesmo resultado da retirada, descontado esse custo.
+\item Para o tipo $\theta$, o ganho de ter $r$ aprovado é $g_{\theta r}$, já deduzidas as perdas esperadas com a fiscalização, antes do custo de instrução. Se $\alpha_r$ é a chance de aprovação, apresentar o pedido rende $\alpha_r g_{\theta r}-\kappa_r$.
+\item Para a autoridade, aprovar em vez de recusar gera um ganho $a_r>0$ no tipo baixo e uma perda $b_r>0$ no alto. Esses valores e os ganhos do proponente são fixos para cada tipo e pedido.
+\end{enumerate}
+
+Se $p_r$ é a probabilidade de custo alto depois do pedido, o ganho esperado de aprovar é $(1-p_r)a_r-p_r b_r$. Chamamos de \emph{limiar de aprovação} o valor $t_r=a_r/(a_r+b_r)$ que zera essa expressão. A autoridade aprova abaixo dele, recusa acima e pode escolher qualquer probabilidade na igualdade.
+
+Essa redução requer verificação. Se a decisão de investigar muda com as crenças, por exemplo, os ganhos podem variar com $p_r$. A Seção~\ref{sec:estudo} deduz os ganhos diretamente das decisões do jogo completo em uma família de parâmetros. O Apêndice~\ref{ap:suportes} dá o teste de equilíbrio do jogo reduzido para qualquer $p$.
+
+\subsection{Quando o custo alto é suficientemente provável}
+
+Chamamos de \emph{ativo} um pedido enviado com probabilidade positiva. Para cada pedido $r$, sejam $u_r$ e $v_r$ as probabilidades de envio pelos tipos baixo e alto. Definimos a razão
+\[
+ z_r=\frac{(1-p)t_r}{p(1-t_r)} .
+\]
+Essa razão limita a participação do tipo alto em relação à do baixo sem provocar recusa certa. Se $p>t_r$, ela é menor que um.
+
+\begin{teorema}[Seleção e aprovação]\label{teo:selecao}
+Sob as três hipóteses acima, suponha $p>\max_r t_r$. Há sempre um equilíbrio em que todos se retiram. Em qualquer outro, o tipo alto se retira com probabilidade positiva e obtém ganho líquido zero. Todo pedido ativo é usado pelo tipo baixo. As possibilidades para cada pedido ativo são exatamente as da tabela, sujeitas à condição de ganho comum enunciada a seguir.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Ganho do tipo alto & Aprovação $\alpha_r$ & Participação relativa $v_r/u_r$\\
+\midrule
+$g_{Hr}>\kappa_r$ & $\kappa_r/g_{Hr}$ & $z_r$\\
+$g_{Hr}=\kappa_r$ & $1$ & qualquer valor de $0$ a $z_r$\\
+$g_{Hr}<\kappa_r$ & $1$ & $0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Os pedidos ativos devem dar ao tipo baixo o mesmo ganho líquido $U=\alpha_r g_{Lr}-\kappa_r\geq0$. As probabilidades $u_r$ dos pedidos ativos podem somar até um se $U=0$ e devem somar um se $U>0$. Toda escolha que satisfaça essas condições pode ser sustentada em equilíbrio.
+\end{teorema}
+
+\clearpage
+\prova
+Um pedido sem chance de aprovação só gera despesa, logo não é usado. Assim, para todo pedido ativo, $p_r\leq t_r<p$. Se o tipo alto apresentasse sempre algum pedido, sua participação entre os pedidos seria no mínimo $p$, mesmo que todos os projetos de custo baixo fossem apresentados. Mas a média das participações $p_r$, ponderada pela frequência de cada pedido, é menor que $p$. Portanto, o tipo alto às vezes se retira e seu melhor ganho é zero.
+
+Um pedido enviado apenas pelo tipo alto seria recusado. Logo, $u_r>0$ em toda opção ativa. Pela regra de Bayes,
+\[
+ p_r=\frac{p v_r}{(1-p)u_r+p v_r}.
+\]
+A condição $p_r\leq t_r$ equivale a $v_r/u_r\leq z_r$. Quando a desigualdade é estrita, a autoridade aprova com certeza.
+
+Se $g_{Hr}>\kappa_r$, a aprovação certa seria lucrativa para o tipo alto. Ele precisa participar, pois sua ausência levaria à aprovação certa. Sua indiferença exige $\alpha_r=\kappa_r/g_{Hr}<1$. Assim, $p_r=t_r$. Se $g_{Hr}=\kappa_r$, uma aprovação incerta afastaria o tipo alto, o que exigiria aprovação certa. Se $g_{Hr}<\kappa_r$, ele nunca envia o pedido e a aprovação é certa. Isso prova as três linhas. O ganho comum e a condição sobre a soma dos $u_r$ decorrem da escolha ótima do tipo baixo.
+
+Reciprocamente, escolha os pedidos e as probabilidades indicadas. Como $z_r<1$, os $v_r$ somam menos de um. Atribua à retirada a probabilidade restante de cada tipo. Nos pedidos ausentes, atribua probabilidade um ao tipo alto e recuse. Todos os jogadores fazem então escolhas ótimas. Para obter essas crenças, dê a cada pedido ausente probabilidade $\varepsilon$ no tipo alto e $\varepsilon^2$ no baixo, com $\varepsilon>0$ tendendo a zero. Dê também peso positivo tendendo a zero às demais ações não usadas, normalizando as probabilidades de cada jogador em cada situação. Bayes produz as crenças indicadas no limite. A mesma construção sustenta a retirada de ambos.
+\fimprova
+
+\subsection{O custo dos estudos que acabam recusados}
+
+Seja $W_R$ o bem-estar na ausência de pedido. Suponha que, na recusa, o único custo adicional seja a instrução. Para cada pedido ativo, denotemos por $M_r=(1-p)u_r+p v_r$ a frequência de envio e por $B_r^+$ o ganho social médio por aprovação em relação à retirada, já descontado o custo da investigação, antes da instrução. Definimos $\Delta_R$ como o bem-estar esperado menos $W_R$.
+
+\begin{corolario}[Quando o estudo se paga]\label{cor:estudo}
+A contribuição de cada pedido para $\Delta_R$ é $M_r(\alpha_r B_r^+-\kappa_r)$. Na primeira linha do Teorema~\ref{teo:selecao}, essa contribuição é positiva se, e somente se, $B_r^+>g_{Hr}$.
+\end{corolario}
+
+\prova
+O pedido gera despesa com probabilidade $M_r$, enquanto o benefício da compra só se realiza com probabilidade $M_r\alpha_r$. Somando sobre os pedidos ativos,
+\[
+ \Delta_R=\sum_r M_r(\alpha_r B_r^+-\kappa_r).
+\]
+Na primeira linha da tabela, a parcela é $M_r\kappa_r(B_r^+/g_{Hr}-1)$, o que prova o critério.
+\fimprova
+
+O critério explica por que uma média positiva entre as compras aprovadas é insuficiente. Por exemplo, se cada estudo custar uma unidade e um em cada quatro pedidos for aprovado, o ganho médio por compra precisa superar quatro unidades para cobrir o custo de avaliar todos os pedidos.
+
+\paragraph{Como passar da retirada à comparação entre regimes.}
+Na referência, suponha que haja um único pedido gratuito, que a aprovação dê ganho estritamente positivo ao proponente nos dois tipos e que a autoridade recuse quando atribui ao custo alto a probabilidade inicial $p$. Se a recusa for estritamente preferida nessa crença, a compra nunca ocorrerá em equilíbrio. Com alguma chance de aprovação, ambos os tipos apresentariam o pedido com certeza. A probabilidade de custo alto continuaria em $p$ e a autoridade recusaria, uma contradição. Se, além disso, o bem-estar sem compra na referência coincidir com $W_R$, o corolário compara diretamente os dois regimes.
+
+
+\clearpage
+\section{Da decisão de compra ao resultado para a população}\label{sec:familia}
+
+Até aqui, cada resultado isolou uma etapa do problema. Agora vamos acompanhar o jogo completo, desde o estudo até o último reparo. Primeiro, investigamos se existe uma ordenação universal, isto é, se um regime sempre produz bem-estar pelo menos igual ao do outro, para todos os parâmetros e equilíbrios. Em seguida, estudamos o que acontece quando a verba comporta a compra nos dois regimes.
+
+\subsection{Uma família de municípios}
+
+A nova linha de ônibus exige um novo projeto e é de relevância obrigatória. Assim, $n=M=1$. Não há urgência, dispensa ou simplificação. O sinal público é constante. Na referência, a secretaria pode desistir ou apresentar o pedido usual $B$. Sob a minuta, pode desistir ou apresentar $F_L$ ou $F_H$. São permitidas todas as dotações e todos os gastos inteiros compatíveis com \eqref{eq:orc} a \eqref{eq:state}. Esta família é independente do caso numérico do Apêndice~\ref{ap:exemplo}.
+
+Tomamos como unidade de despesa o custo anual de operar cada frota, $o_{jt}=1$. Não há passivo inicial, choques, projetos em andamento ou outras despesas, de modo que $L_{00}=0$, $\xi_{jt}=0$, $F=0$ e $u_t=0$. A frota atual exige um reparo no ano zero e nenhum depois. A nova exige zero reparos anuais no tipo baixo e um por ano no alto. Cada reparo custa uma unidade. O tipo é o mesmo nos $T\geq4$ anos de operação. A probabilidade inicial de custo alto é $\pi$, com $0<\pi<1$.
+
+O preço da compra $K$ é inteiro positivo. Denotamos por $J$ o valor que resta no orçamento inicial depois de uma eventual compra. Assim, $B_0=K+J$. Consideramos $J=1$ e $J=2$. Os mínimos de conservação são $H_0=1$ e $H_1=2$. Nos anos seguintes, $B_t\geq T+3$. Para os limites de passivo, usamos $\bar L_0=2$ e $\bar L_1=T+1$. Adotamos $\lambda=1$, $\tau\geq0$, $V_0>2$ e $V_1>T+1$.
+
+A autoridade e o gestor usam o desconto social $\delta$ e valorizam integralmente $\mathcal B(\delta)$. A autoridade recebe ainda um benefício $\beta_O\geq0$ pela aprovação. A secretaria recebe $b$ pela aprovação e cada estudo custa $c$, com $b>c>0$. Retirar a proposta e apresentar $B$ são gratuitos. Só uma distorção descoberta causa perda para a secretaria, de valor $\phi_{PZ}\geq0$. O controle só valoriza a detecção de distorção e tem $0<c_A<\eta_Z$. O demonstrativo cobre a nova linha no ano 1, como na Seção~\ref{sec:fiscalizacao}. O fator de desconto de cada jogador é positivo e no máximo um. Em suma, escolhendo nulos os demais pesos de \eqref{eq:Ui} e \eqref{eq:Uc}, temos
+\[
+ \begin{aligned}
+ U_O&=\mathcal B(\delta)+\beta_O x, & U_G&=\mathcal B(\delta),\\
+ U_P&=bx-\kappa_r-\delta_P a\phi_{PZ}v_Z, &
+ U_C&=\delta_C a(\eta_Z v_Z-c_A).
+ \end{aligned}
+\]
+
+\begin{lema}[Execução após a escolha inicial]\label{lema:execucao}
+Em todo equilíbrio dessa família, o gestor gasta o máximo permitido no ano zero. A partir do ano 1, todos os ativos em operação recebem o necessário para o serviço integral nas trajetórias de probabilidade positiva. O mesmo vale nas continuações que a autoridade avalia, para os tipos a que atribui probabilidade positiva.
+\end{lema}
+
+\prova
+Começamos pelo último ano e voltamos um ano de cada vez. Esse raciocínio é a \emph{indução retroativa}, que avalia cada decisão à luz das que virão depois \citep[p.~115 e 120]{karlin}. Como há informação privada, em cada passo precisamos ainda verificar o que o jogador sabe ou acredita ao decidir.
+
+A frota antiga acumula no máximo um reparo e a nova, no máximo $T$. A autoridade pode, portanto, cobrir todas as necessidades ao mesmo tempo, reservando até 2 e $T+1$ unidades, respectivamente. No último ano, passar de zero a uma unidade de gasto eleva o valor do serviço em pelo menos $V_j/\bar L_j>1$, pois há no máximo $\bar L_j-1$ reparos. Cada unidade adicional até quitar os reparos rende exatamente $V_j/\bar L_j$. Liberar uma unidade vale apenas 1. O custo de um reparo que fique pendente ao fim do último ano reforça essa preferência, pois $\tau\geq0$. O gestor gasta o máximo e a autoridade prefere cobrir toda necessidade a que atribua probabilidade positiva.
+
+\clearpage
+A partir do segundo ano, quando há compra, a autoridade já conhece o tipo. De fato, observa $L_{1,2}$ e $y_{1,1}$ e recupera a manutenção do primeiro ano pela soma $L_{1,2}+[y_{1,1}-1]_+$. Sem compra, as necessidades da única frota são conhecidas. Suponha agora que a partir do ano seguinte o serviço será integral após qualquer histórico. Efetuar hoje um reparo traz o ganho imediato já calculado e poupa uma unidade de gasto no ano seguinte. Pagar a operação traz o ganho imediato sem aumentar o passivo futuro. Logo, executar o máximo continua sendo estritamente ótimo em cada dotação. A autoridade prefere cobrir as necessidades e pode fazê-lo.
+
+Esse argumento, repetido de trás para a frente, chega ao ano 1. Até a primeira dotação anual, a autoridade nada aprende além do que o pedido já revelou. A própria decisão de compra e o gasto inicial do gestor, que ainda desconhece o tipo, não trazem informação nova. Ainda assim, há recursos para cobrir ambos os tipos. Uma dotação insuficiente para algum tipo de probabilidade positiva reduziria estritamente seu ganho esperado. No ano zero resta apenas a frota antiga. Seu gasto máximo é ótimo pelo mesmo argumento, pois o reparo que ficar pendente será pago no ano 1. A investigação não traz recompensa ou perda direta para a autoridade nem para o gestor. Como o tipo já é conhecido pela autoridade quando chega a próxima decisão, a revelação tampouco altera a execução futura.
+\fimprova
+
+\subsection{Quando o mínimo de conservação impede a compra}
+
+Tomemos $J=1$. Depois de comprar os ônibus sobraria uma unidade no orçamento inicial. Esse valor basta na referência e fica abaixo das duas unidades exigidas sob a minuta. Seja $S=\sum_{t=1}^{T}\delta^t$ a soma dos pesos dos anos de operação. Para uma probabilidade $p$ de custo alto, definimos
+\begin{equation}
+ A(p)=\frac{V_0}{2}+K-1+\delta+S(1+p-V_1).
+ \label{eq:gap}
+\end{equation}
+
+\begin{teorema}[Ausência de ordenação universal]\label{teo:sinal}
+Na família da Seção~\ref{sec:familia}, com $J=1$ e $\beta_O>A(1)$, a nova linha é aprovada na referência e a secretaria desiste sob a minuta em todos os equilíbrios. Denotando por $\difW$ o bem-estar esperado sob a minuta menos o da referência, para qualquer par de equilíbrios vale
+\[
+ \difW=A(\pi).
+\]
+Portanto, a mudança aumenta o bem-estar se o benefício anual da nova linha for inferior a
+\begin{equation}
+ V_1^*=1+\pi+\frac{V_0/2+K-1+\delta}{S}. \label{eq:Vcrit}
+\end{equation}
+Na igualdade, o efeito é nulo. Acima desse valor, a mudança reduz o bem-estar. Ambos os sinais estritos ocorrem com parâmetros admissíveis, mesmo mantendo todos os demais parâmetros fixos.
+\end{teorema}
+
+\prova
+Sob a minuta, \eqref{eq:piso} impede a aprovação. Como estudar custa $c>0$, ambos os tipos desistem. Sem compra, a autoridade pode reservar duas unidades para a frota antiga e prefere fazê-lo pelo Lema~\ref{lema:execucao}. O gestor gasta duas e entrega o serviço integral. Se houver compra na referência, a dotação e o gasto no ano zero serão iguais a um. Fica um reparo em aberto e a disponibilidade cai para metade.
+
+Assim, no ano zero, recusar em vez de comprar preserva $V_0/2$ em serviço e $K-1$ em recursos livres. No ano 1, evita ainda o reparo pendente, que vale $\delta$ hoje. Durante os anos de operação, recusar poupa $1+p$ por ano, mas impede um benefício anual de $V_1$. O passivo final é zero nas duas alternativas. Não há custo de estudo ou de apuração nessas trajetórias. A soma é exatamente $A(p)$.
+
+Na referência, a autoridade ganha $\beta_O-A(p)$ ao aprovar. Como $A(p)\leq A(1)<\beta_O$, ela aprova sob qualquer crença. Os dois tipos preferem apresentar o pedido gratuito e, pela regra de Bayes, $p=\pi$. Isolando $V_1$ em $A(\pi)=0$ obtemos \eqref{eq:Vcrit}. A Tabela~\ref{tab:inversao} verifica os dois sinais.
+\fimprova
+
+\clearpage
+Para conferir a inversão, escolha $T=4$, $\delta=1$, $\pi=1/2$, $K=20$, $V_0=4$, $\beta_O=7$ e $B_t=7$ nos anos de operação. O orçamento inicial é 21. Podemos tomar $b=2$, $c=1/2$, $c_A=1/4$, $\eta_Z=1$, $\tau=0$, $\delta_C=\delta_P=1$ e $\phi_{PZ}=1$. O valor crítico é $V_1^*=7$.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\captionof{table}{Efeito de impedir a compra, em unidades de bem-estar. Apenas $V_1$ varia.}\label{tab:inversao}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+$V_1$ & $A(1)$ & Bem-estar na referência & Bem-estar na minuta & $\difW$\\
+\midrule
+6 & 6 & 59 & 63 & $+4$\\
+7 & 2 & 63 & 63 & $0$\\
+8 & $-2$ & 67 & 63 & $-4$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+Em todas as linhas, $V_1>5$ e $7>A(1)$. Nos três casos, a reserva evita que o serviço da frota antiga caia à metade no ano da decisão. O que muda é o valor do atendimento que se perde ao deixar os dois bairros sem a nova linha. A inversão independe de como os jogadores resolvem empates.
+
+\begin{corolario}[Se a autoridade valoriza menos a aprovação]\label{cor:beta}
+Mantenha $J=1$, mas permita qualquer $\beta_O\geq0$. Seja $q_B$ a chance de compra na referência entre todos os projetos considerados, inclusive os retirados. Então $\difW=q_B A(\pi)$, com as seguintes possibilidades.
+\[
+ q_B\in
+ \begin{cases}
+ \{0\},&\beta_O<A(\pi),\\
+ [0,1],&\beta_O=A(\pi),\\
+ \{0,1\},& A(\pi)<\beta_O\leq A(1),\\
+ \{1\},&\beta_O>A(1).
+ \end{cases}
+\]
+\end{corolario}
+\prova
+Qualquer chance positiva de aprovação faz os dois tipos enviarem o pedido gratuito $B$ com certeza. Nesse caso, a autoridade usa a crença $\pi$ e compara $\beta_O$ com $A(\pi)$. A recusa certa é possível exatamente quando $\beta_O\leq A(1)$. Basta que ambos se retirem e a autoridade atribua custo alto com probabilidade um ao pedido inesperado, como na prova do Teorema~\ref{teo:selecao}. Quando $\beta_O=A(\pi)$, qualquer chance positiva é possível com ambos enviando. A fórmula de bem-estar segue porque a referência só difere da minuta quando a compra ocorre.
+\fimprova
+
+\section{Quando a compra cabe nos dois orçamentos}\label{sec:estudo}
+
+Com $J=2$ e $\beta_O=0$ na família da Seção~\ref{sec:familia}, o governo pode comprar e conservar toda a frota antiga. A comparação isola o efeito conjunto do estudo, da publicidade e do controle.
+
+\subsection{Os ganhos de aprovar e de imitar}
+
+Pelo Lema~\ref{lema:execucao}, a frota antiga recebe o necessário em ambas as alternativas. A compra custa $K$ e proporciona, em média, um benefício anual líquido de $V_1-1-p$ se a probabilidade de custo alto for $p$. O ganho para a autoridade se anula no limiar $t_*$, definido por
+\[
+ S(V_1-1-p)-K=S(t_*-p),\qquad t_*=V_1-1-K/S .
+\]
+Estudamos o caso $0<t_*<\pi$. Na referência, qualquer chance de aprovação atrairia ambos os tipos, mantendo a crença $\pi$ e levando à recusa. Portanto, não há compra nesse regime.
+
+Sob a minuta, o demonstrativo revela o gasto e a disponibilidade da nova linha. Mesmo que a autoridade tenha certeza de que o custo é baixo, ela reserva ao menos uma unidade para a nova frota. Se o custo é baixo, o gestor gasta uma unidade e a disponibilidade é integral. Se é alto, ou gasta duas unidades, ou gasta uma e deixa um reparo pendente, com disponibilidade inferior a um. Portanto, o controle distingue os tipos até quando o tipo alto imita o baixo diante de uma dotação de apenas uma unidade.
+
+Como $\eta_Z>c_A>0$ e $\omega_C=0$, por \eqref{eq:investigar} o controle investiga exatamente as distorções nas situações descritas. Chamamos de $D_P=\delta_P\phi_{PZ}$ a perda que a detecção impõe à secretaria, medida na data da proposta. Para $F_L$, os ganhos privados por aprovação, antes da instrução, são $b$ para o tipo baixo e $b-D_P$ para o alto. Para $F_H$, são $b-D_P$ e $b$, respectivamente. Estão verificadas as hipóteses do Teorema~\ref{teo:selecao}, com o mesmo limiar $t_*$ para os dois estudos.
+
+\clearpage
+\subsection{O valor da seleção dos projetos}
+
+Defina $z_*=(1-\pi)t_*/[\pi(1-t_*)]$. Essa é a maior frequência com que o tipo alto pode imitar o baixo sem levar à recusa certa quando todos os tipos baixos apresentam o estudo. Denotamos por $z$ a frequência efetiva de imitação, por $\alpha$ a probabilidade de aprovação de $F_L$ e por $m(z)=1-\pi+\pi z$ a probabilidade de receber esse estudo quando todos os tipos baixos o enviam.
+
+\begin{teorema}[Quando a perda por distorção muda a seleção]\label{teo:separar}
+Na família da Seção~\ref{sec:estudo}, suponha $D_P>0$. Há sempre um equilíbrio de retirada de ambos os tipos, com $\difW=0$. Em todos os equilíbrios com algum pedido, o tipo baixo envia $F_L$ com certeza. O alto envia $F_L$ com probabilidade $z$ e se retira nos demais casos. Nenhum dos dois usa $F_H$. As possibilidades de envio e aprovação são exatamente as seguintes.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Perda por distorção & Imitação $z$ & Aprovação $\alpha$\\
+\midrule
+$0<D_P<b-c$ & $z_*$ & $c/(b-D_P)$\\
+$D_P=b-c$ & qualquer valor de $0$ a $z_*$ & $1$\\
+$D_P>b-c$ & $0$ & $1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+No primeiro caso, o bem-estar cai estritamente. No terceiro, ele aumenta se, e somente se, $S t_*>c$. Na fronteira $D_P=b-c$, o efeito depende de $z$ e é dado por
+\begin{equation}
+ \difW=(1-\pi)(S t_*-c)-\pi z\big[S(1-t_*)+c+\delta c_A\big]. \label{eq:fronteira}
+\end{equation}
+\end{teorema}
+
+\prova
+O tipo alto precisa ter ganho zero pelo Teorema~\ref{teo:selecao}. Se $F_H$ fosse usado, o tipo baixo teria de enviá-lo com probabilidade positiva. Para a mesma chance de aprovação, porém, seu ganho líquido seria estritamente menor que o do tipo alto, pois $D_P>0$. É preferível retirar o pedido. Resta $F_L$. Em cada linha da tabela o tipo baixo tem ganho estritamente positivo, logo envia sempre. As três possibilidades decorrem de comparar $b-D_P$ com $c$.
+
+Quando há imitação com aprovação incerta, a autoridade está indiferente, pois a fração de tipos altos nos pedidos é $t_*$. O ganho social médio por compra, antes dos custos de estudar e investigar, é $S(t_*-t_*)=0$. Por isso,
+\[
+ \difW=-m(z_*)\big[c+\alpha t_*\delta c_A\big]<0.
+\]
+Com aprovação certa, cada tipo baixo gera $S t_*-c$ e cada imitador gera $-S(1-t_*)-c-\delta c_A$. A média fornece \eqref{eq:fronteira} e, se $z=0$, reduz-se a $(1-\pi)(S t_*-c)$.
+
+Para sustentar essas decisões no jogo completo, dê pequenas probabilidades às propostas não usadas, como na prova do Teorema~\ref{teo:selecao}. Após cada escolha de compra ou recusa, reserve o suficiente para todos os tipos possíveis e execute o máximo permitido, inclusive se a dotação observada for inesperada. Essas decisões são ótimas pelo Lema~\ref{lema:execucao}. Dê probabilidade positiva tendendo a zero às demais ações em cada etapa e selecione uma sequência de perfis assim obtidos em que todas as crenças convirjam. Isso é possível porque a lista de crenças é finita e cada uma de suas probabilidades está entre zero e um. Nos registros sem identificação do tipo, inclusive com gasto zero, escolha a melhor resposta do controle à crença limite. Essa escolha não altera as crenças anteriores. Se necessário, ajuste as pequenas probabilidades da decisão do controle e repita a seleção para as crenças posteriores. A execução ótima continua a mesma. Obtém-se assim um equilíbrio sequencial para cada linha e para a retirada.
+\fimprova
+
+
+\paragraph{Se a detecção não impõe perda ao proponente.}
+Quando $D_P=0$, ambos os estudos dão ganho privado $b$ se aprovados. Pelo Teorema~\ref{teo:selecao}, qualquer estudo ativo tem $\alpha_r=c/b$ e $v_r=z_*u_r$. O tipo baixo também tem ganho líquido zero. Pode dividir o envio entre os dois estudos e a retirada. A fração de projetos caros é $t_*$ em cada estudo ativo. Assim, a compra tem ganho social médio nulo antes dos custos administrativos. Se houver pedidos, o bem-estar cai ao menos pelo custo de prepará-los.
+
+\clearpage
+\subsection{Um exemplo em que a fiscalização muda o resultado}
+
+Mantenha $T=4$, $K=20$, $\delta=1$, $\pi=1/2$ e $V_0=4$. Agora $B_0=22$, $\beta_O=0$ e $V_1=6{,}25$. Os demais dados são os da Tabela~\ref{tab:inversao}. O limiar da autoridade é $t_*=1/4$. A frequência máxima de imitação é $z_*=1/3$ e a perda crítica é $b-c=3/2$. Em todos os casos continua possível que ninguém se apresente. A tabela mostra o que ocorre quando há pedidos.
+
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\captionof{table}{Efeito da perda individual por distorção detectada, quando há pedidos}\label{tab:sancao}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$D_P$ & Imitação $z$ & Aprovação $\alpha$ & Chance total de compra & $\difW$\\
+\midrule
+$1$ & $1/3$ & $1/2$ & $1/3$ & $-17/48$\\
+$3/2$ & $0\leq z\leq1/3$ & $1$ & $(1+z)/2$ & $1/4-15z/8$\\
+$2$ & $0$ & $1$ & $1/2$ & $1/4$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Na fronteira, a mudança aumenta o bem-estar se $z<2/15$ e o reduz se $z>2/15$. Portanto, há parâmetros fixos para os quais o sentido do efeito depende do equilíbrio. Essa fonte de incerteza é diferente da que vimos na Tabela~\ref{tab:inversao}, onde o sinal mudava ao variar o valor do serviço.
+
+\section{Como comparar todos os equilíbrios}\label{sec:robustez}
+
+Voltemos ao modelo geral. Seja $w_k(E)$ a média de $W$ no equilíbrio $E$ do regime $k$. Denotemos por $\underline w_k$ e $\overline w_k$ o menor e o maior valor dessa média entre os equilíbrios do regime. Dizemos que uma melhora é \emph{robusta} quando ocorre em todo par de equilíbrios.
+
+\begin{proposicao}[Limites exatos]\label{prop:extremos}
+Para parâmetros fixos, existem equilíbrios que realizam a menor e a maior diferença possível de bem-estar. Esses extremos são, respectivamente,
+\[
+ \underline w_1-\overline w_0\qquad\text{e}\qquad
+ \overline w_1-\underline w_0 .
+\]
+Logo, a melhora estrita é robusta se, e somente se, $\underline w_1>\overline w_0$. Algumas diferenças entre esses extremos podem ser impossíveis.
+\end{proposicao}
+
+\prova
+Cada equilíbrio é descrito por uma lista de tamanho fixo de probabilidades de ação e de crença. Considere uma sequência de equilíbrios. Como cada probabilidade está entre zero e um, podemos selecionar termos da sequência, em sua ordem original, de modo que todas essas probabilidades convirjam. Chamamos essa seleção de \emph{subsequência}. As desigualdades de escolha ótima \eqref{eq:seq} continuam válidas no limite, pois para cada alternativa fixa seus dois lados são somas de produtos de probabilidades e utilidades. Para a consistência, aproxime o termo de ordem $m$ dessa subsequência por um perfil que atribui probabilidade positiva a cada ação e pelas crenças dadas por Bayes, com erro menor que $1/m$ em cada probabilidade. Essa sequência aproxima o mesmo limite, como exige \eqref{eq:bayes}. Portanto, o limite também é um equilíbrio.
+
+A média $w_k$ é limitada e contínua nessas probabilidades. Assim, quando as probabilidades convergem, a média converge para o valor calculado com as probabilidades do limite. Aplicando o argumento a sequências que se aproximam de seus limites superior e inferior, obtemos equilíbrios que os atingem. Como os equilíbrios dos dois regimes podem ser combinados livremente, os extremos da diferença seguem. Na última linha da Tabela~\ref{tab:sancao}, só são possíveis zero e $1/4$, o que prova a última afirmação.
+\fimprova
+
+\clearpage
+\subsection{O que muda se os parâmetros forem imprecisos}
+
+Na Tabela~\ref{tab:inversao}, a autoridade e o gestor dão o mesmo valor ao serviço. A primeira linha ainda indicaria melhora e a última, piora, se essas avaliações fossem um pouco diferentes?
+
+\begin{teorema}[Estabilidade de uma comparação estrita]\label{teo:estabilidade}
+Suponha que a melhora seja estrita em todo par de equilíbrios. Fixe a ordem das decisões, as ações, os conjuntos de informação e os resultados possíveis dos sorteios. Existe uma tolerância $\varepsilon>0$ tal que a melhora continua estrita em todo par de equilíbrios se cada probabilidade dos sorteios, cada utilidade final e cada valor final de $W$ variar menos que $\varepsilon$ em valor absoluto. O mesmo vale para uma piora estrita.
+\end{teorema}
+
+\prova
+Se a conclusão falhasse, para cada inteiro $m\geq1$ haveria uma alteração menor que $1/m$ e um par de equilíbrios com diferença nula ou negativa. Como na prova da Proposição~\ref{prop:extremos}, existe uma subsequência em que estratégias e crenças convergem nos dois regimes. As decisões continuam ótimas no limite, pois as probabilidades dos sorteios e as utilidades também convergem.
+
+Para verificar a consistência, aproxime cada equilíbrio selecionado, com erro menor que $1/m$, por estratégias que dão chance positiva a toda ação e pelas respectivas crenças de Bayes. Agora restabeleça as probabilidades originais da Natureza. A probabilidade de cada história muda por um fator igual à razão entre os produtos das probabilidades originais e alteradas dos sorteios nessa história. Os dois produtos têm o mesmo limite positivo. Portanto, para cada história a razão tende a um. Em cada conjunto de informação, a razão entre as somas é uma média ponderada dessas razões. Como há um número finito de histórias, essa média também tende a um. As crenças em \eqref{eq:bayes} têm, portanto, o mesmo limite, mesmo quando a probabilidade do conjunto tende a zero.
+
+Obtemos assim dois equilíbrios dos jogos originais. A diferença de bem-estar no limite é não positiva, contrariando a hipótese. Inverter os regimes prova o caso da piora.
+\fimprova
+
+Os sinais estritos da Tabela~\ref{tab:inversao} persistem, por exemplo, se o gestor passar a dar um pequeno peso à reputação. A prova não quantifica a tolerância nem abrange o empate ou uma mudança que torne viável uma compra antes impossível.
+
+\subsection{Quando há informação pública antes do estudo}
+
+No regime $k$, denote por $P_k(s)$ a probabilidade do sinal $s$. Considere apenas sinais de probabilidade positiva. Após o sinal, a probabilidade de custo alto é $\pi p_k(s\mid H)/P_k(s)$. Seja $\mathcal W_{ks}$ o conjunto das médias de bem-estar nos equilíbrios do jogo iniciado com essa informação e $\mathcal W_k$ o conjunto correspondente antes do sinal.
+
+\begin{proposicao}[Combinação de sinais públicos]\label{prop:sinais}
+As médias de bem-estar possíveis no regime $k$ são exatamente
+\[
+ \mathcal W_k=\left\{\sum_s P_k(s)w_s\ \middle|\ w_s\in\mathcal W_{ks}\ \text{para cada }s\right\}.
+\]
+Em particular, o menor valor é a média dos mínimos de cada sinal, e o maior é a média dos máximos, com os pesos $P_k(s)$.
+\end{proposicao}
+
+\prova
+Ninguém age antes do sinal e todos se lembram dele. Cada conjunto de informação pertence a um único ramo. Restringir um equilíbrio e suas aproximações a um ramo preserva as escolhas ótimas e as crenças, pois o fator $P_k(s)$ se cancela em \eqref{eq:bayes}. Reciprocamente, escolha um equilíbrio por sinal e combine seus planos. Em cada passo das aproximações, reúna também os planos que dão chance positiva a toda ação. As crenças convergem em cada ramo para as escolhidas nele. Logo, a combinação é um equilíbrio. A média por sinal dá a fórmula e permite atingir todos os mínimos ou máximos simultaneamente.
+\fimprova
+\clearpage
+Na primeira linha da Tabela~\ref{tab:inversao}, tome $\beta_O=4{,}5$ e acrescente um laudo público sobre as vias. A probabilidade de laudo favorável é $3/4$ no tipo baixo e $1/4$ no alto. Como $\pi=1/2$, os dois pareceres são igualmente prováveis. Por Bayes, a probabilidade de custo alto é $1/4$ após parecer favorável e $3/4$ após parecer desfavorável. Pela equação~\eqref{eq:gap}, $A(p)=2+4p$. Na referência, um parecer favorável dá $A(1/4)=3<4{,}5<A(1)=6$. Pelo Corolário~\ref{cor:beta}, há equilíbrios com compra certa e outros sem compra. Após o parecer desfavorável, $A(3/4)=5>4{,}5$ e a compra nunca ocorre. Sob a minuta, nunca há compra. Logo, os efeitos possíveis são $0$ e $(1/2)\cdot3=3/2$. Ignorar o laudo daria $0$ e $4$.
+
+\subsection{A importância atribuída ao futuro}
+
+A compra e a operação podem afetar o bem-estar em sentidos opostos. O que acontece se o avaliador mudar o peso que atribui ao futuro e os jogadores mantiverem suas preferências?
+
+Fixe um par de equilíbrios. Para uma grandeza $X$, denote por $\Delta\Ex[X]$ sua média sob a minuta menos a média na referência. A diferença de benefício líquido no ano $t$, antes do desconto, é $d_t^W$. Contamos o estudo no ano zero, a apuração no ano 1 e as pendências finais no ano $T$. Assim,
+\[
+ d_t^W=\Delta\Ex\!\left[
+ Q_t+\lambda S_t-\ind\{t=0\}\custo-\ind\{t=1\}c_Aa
+                    -\ind\{t=T\}\tau\Ltot_T
+ \right].
+\]
+
+\begin{proposicao}[Um único ponto de inversão]\label{prop:desconto}
+Se apenas o desconto social $\delta$ variar, com todos os $\delta_i$ privados fixos, os equilíbrios de cada regime permanecem os mesmos. Para o par escolhido, $\difW(\delta)=\sum_{t=0}^{T}d_t^W\delta^t$. Suponha que até certo ano $l<T$ as diferenças anuais sejam não negativas e que depois sejam não positivas, com ao menos uma diferença estrita de cada lado. Há no máximo um ponto de inversão, isto é, um valor em que o sinal da diferença muda, em $0<\delta<1$. Ele existe se, e somente se, $\difW(1)<0$.
+\end{proposicao}
+
+\prova
+O fator $\delta$ aparece na avaliação social \eqref{eq:W}. Os jogadores usam os próprios descontos em \eqref{eq:Ui} e \eqref{eq:Uc}. Com estes fixos, nenhuma escolha ou condição de equilíbrio muda. Reagrupar os termos de \eqref{eq:valor} e \eqref{eq:W} por ano dá a soma indicada. Ao dividir essa soma por $\delta^l$, os termos até $l$ tornam-se não crescentes e, dentre os posteriores, pelo menos um decresce estritamente. A razão é, portanto, estritamente decrescente. É positiva para $\delta$ suficientemente pequeno, pois o primeiro coeficiente não nulo é positivo. A continuidade dá o resultado.
+\fimprova
+
+Por exemplo, tome a última linha da Tabela~\ref{tab:inversao} e mantenha os descontos privados iguais a um. Pelas decisões já demonstradas, as diferenças anuais são $21$, $-5{,}5$, $-6{,}5$, $-6{,}5$ e $-6{,}5$. Assim, $\difW(1)=-4$ e $\difW(1/2)=493/32$. A avaliação social mudou de sinal sem que a prefeitura alterasse uma única decisão.
+
+\section{Conclusão}
+
+Com orçamento apertado, a reserva preserva a frota antiga, mas pode impedir a nova linha. O saldo depende do valor do serviço para os bairros sem transporte. Pelo Teorema~\ref{teo:sinal}, nenhum dos regimes é sempre superior. Pelo Teorema~\ref{teo:estabilidade}, os dois sinais persistem sob pequenas mudanças nas preferências.
+
+Quando há verba para comprar, identificar e apurar uma previsão falsa pode afastar projetos caros. O Teorema~\ref{teo:separar} indica quando o ganho dessa seleção paga os estudos. Se as declarações geram registros indistinguíveis e o exame não compensa, o Teorema~\ref{teo:fiscal} mostra por que a fiscalização pode falhar.
+
+Mesmo que apenas os projetos baratos sejam apresentados, pode existir outro equilíbrio em que ninguém os apresente. Na família do Teorema~\ref{teo:separar}, nenhuma perda individual garante melhora estrita em todos os equilíbrios.
+
+Para avaliar um município, seria preciso estimar o custo dos estudos, a capacidade de verificar as previsões e o valor do serviço para os usuários. Os exemplos usam números fictícios e não estimam o efeito da minuta no Brasil.
+
+
+\clearpage
+\appendix
+\section{Especificação numérica do jogo}\label{ap:exemplo}
+
+Como a ampliação do transporte urbano é sempre relevante \citep[art.~2º, art.~16-A, §~2º, I, proposto]{minuta}, usamos outro caso para estudar o pedido de não relevância. A secretaria de cultura de um município administra um teatro histórico e propõe comprar equipamentos para sessões regulares de cinema ao ar livre. As duas atividades dividiriam o mesmo orçamento. O serviço existente ($j=0$) é o teatro e a expansão ($j=1$) é o cinema. Supomos que a preservação do teatro seja essencial e que o cinema fique fora das hipóteses de relevância obrigatória.
+
+Os valores são fictícios e expressos em unidades monetárias arbitrárias. Nos dois regimes, o horizonte é de quatro anos ($T=4$), os tipos são igualmente prováveis ($\pi=1/2$) e o sinal é o mesmo para ambos. O cinema é um projeto novo sem urgência, com $n=1$ e $M=e=0$. Só o tipo de custo baixo pode justificar a não relevância ($b_L=1$ e $b_H=0$). Sem simplificação ou dispensa pela LDO, as opções são $\vazio$ e $B$ em $\Gamma_0$ e $\vazio$, $N$, $F_L$ e $F_H$ em $\Gamma_1$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Orçamento, custos e condições de operação}\label{tab:orc}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Parâmetro & Valor adotado\\
+\midrule
+Orçamento inicial & $B_0=6$, $F=1$, $K=2$, $H_0=2$ e $H_1=3$.\\
+Orçamento anual & $B_t=4$, $u_t=0$ e $\bar c_t=2$ para $1\leq t\leq4$.\\
+Teatro municipal & $L_{00}=0$, $o_{0t}=1$, $\mu_{00}=2$ e $\mu_{0t}=1$ para $t\geq1$.\\
+Cinema ao ar livre & $L_{11}=0$, $o_{1t}=1$, $\mu_{1t}(L)=1$ e $\mu_{1t}(H)=2$.\\
+Incerteza & $\xi_{11}$ vale $-1$ ou $+1$ com a mesma probabilidade. Os demais choques são nulos.\\
+Disponibilidade e divulgação & $\bar L_0=\bar L_1=4$, $\chi_0=1$, $\chi_1=0$, $\ell=1$ e $h_t=1$ nos quatro anos de operação.\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+Com os valores da Tabela~\ref{tab:orc}, a autoridade escolhe $x$ e $d_{00}\in\{1,2,3\}$ sob as restrições \eqref{eq:orc} e \eqref{eq:piso}. O gestor gasta toda a dotação inicial ou nada. Nos anos 1 e 2, se o cinema for aprovado, as dotações possíveis são $(2,2)$ e $(1,3)$. Sem ele, a única opção é $(2,0)$. O primeiro valor destina-se ao teatro e o segundo, ao cinema.
+
+O gasto máximo por ativo é $w_j=\min\{d_{jt},N_{jt}\}$. Nos dois primeiros anos de operação, o gestor pode gastar o máximo em cada ativo ou reduzir em uma unidade a verba gasta com o cinema. Sem cinema, a redução recai sobre o teatro. Nos anos 3 e 4, as dotações são $(2,2x)$ e o gestor gasta o máximo. Descartamos ações inviáveis e contamos as idênticas apenas uma vez.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Preferências da unidade proponente, da autoridade e do gestor}\label{tab:pref}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Participante & $\delta_i$ & $\omega_i$ & $\beta_i$ & $\gamma_i$ & $\rho_i$ & $\phi_{iN}$ & $\phi_{iZ}$ & $\phi_{iD}$\\
+\midrule
+Proponente ($P$) & $0{,}70$ & $0{,}2$ & $4$ & $0$ & $0{,}5$ & $3$ & $2$ & $0$\\
+Autoridade ($O$) & $0{,}90$ & $1$ & $1$ & $0{,}2$ & $1$ & $1$ & $0$ & $0$\\
+Gestor ($G$) & $0{,}85$ & $0{,}6$ & $0$ & $0{,}8$ & $1$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+A Tabela~\ref{tab:pref} traz os parâmetros da equação \eqref{eq:Ui}. Para o órgão de controle, adotamos $\omega_C=0{,}2$, $\delta_C=0{,}95$, $\eta_N=3$, $\eta_Z=2$ e $c_A=0{,}6$. Os custos de instrução são $\kappa_{\vazio}=\kappa_B=0$, $\kappa_N=0{,}2$ e $\kappa_{F_L}=\kappa_{F_H}=0{,}5$. Na avaliação social, fixamos $V_0=5$, $V_1=4$, $\lambda=1$, $\tau=2$ e $\delta=0{,}95$.
+
+\subsection{Duas estratégias possíveis para a unidade proponente}
+
+Se a secretaria de cultura pede a classificação como não relevante quando espera custos baixos e apresenta o estudo de custo alto no outro caso, adota uma estratégia pura de separação \citep{kuhn,wolitzky}. Se pede a mesma classificação para ambos os tipos, há agrupamento. Nos equilíbrios deste exemplo, a expansão nunca ocorre na referência. Sob a minuta, ela pode ocorrer, mas o ganho das aprovações não cobre o custo dos pedidos. A solução completa está na nota suplementar \citep[p.~1 e 5--6]{solucao}.
+
+\clearpage
+\section{Condições de equilíbrio sequencial}\label{ap:equilibrio}
+
+Denotamos por $\mathcal I$ o conjunto dos jogadores e por $\mathcal H_k$ o das histórias. As histórias completas, chamadas \emph{terminais}, formam $\mathcal Z_k$. A função $\iota_k$ indica quem joga, inclusive a Natureza. A cada conjunto de informação $I$, a função $A$ associa o conjunto de ações disponíveis $A(I)$. As probabilidades dos sorteios são dadas por $p_k^c$. Denotamos por $\mathcal P_{ik}$ a família dos conjuntos de informação de $i$. Assim, a representação do jogo em forma extensiva \citep{kuhn} é
+\[
+ \Gamma_k=(\mathcal I,\mathcal H_k,\mathcal Z_k,\iota_k,A,p_k^c,
+             \{\mathcal P_{ik},U_i\}_{i\in\mathcal I}).
+\]
+
+Para cada ação $\alpha$ disponível em $I$, a probabilidade de $i$ escolhê-la é $\sigma_i(\alpha\mid I)$. Essas probabilidades são não negativas e sua soma em $A(I)$ é igual a um \citep[def.~6.2.4]{karlin}.
+
+\subsection{A melhor decisão em cada etapa}
+
+Denotamos por $\mathcal Z_k(h)$ o conjunto das histórias terminais que sucedem $h$ e por $\zeta$ uma delas. A probabilidade de passar de $h$ a $\zeta$, indicada por $P_\sigma(\zeta\mid h)$, é o produto das probabilidades das ações e dos sorteios nesse trecho. Esse produto está definido mesmo quando o perfil não leva a $h$. Se $U_i(\zeta)$ é a utilidade final, a utilidade esperada de continuar a partir de $I$, denotada por $\mathcal V_i(I;\sigma,\nu)$, é
+\[
+ \mathcal V_i(I;\sigma,\nu)=
+ \sum_{h\in I}\nu_I(h)\sum_{\zeta\in\mathcal Z_k(h)}P_\sigma(\zeta\mid h)U_i(\zeta).
+\]
+Há \emph{racionalidade sequencial} se, em cada $I$, nenhum jogador $i$ que ali decide puder ganhar com uma estratégia alternativa $\sigma'_i$, dadas as estratégias $\sigma_{-i}$ dos demais \citep{kreps}. Exigimos, portanto,
+\begin{equation}
+ \mathcal V_i(I;\sigma,\nu)\geq
+ \mathcal V_i\big(I;(\sigma'_i,\sigma_{-i}),\nu\big). \label{eq:seq}
+\end{equation}
+\subsection{Crenças diante de decisões inesperadas}
+
+A \emph{consistência} exige que todas as crenças sejam obtidas como limites a partir de uma mesma sequência de perfis de estratégias. Se ninguém envia um pedido, a regra de Bayes teria denominador zero. Por isso, \citet{kreps} usam perfis \emph{completamente mistos}, que atribuem probabilidade positiva a cada ação disponível.
+
+Excluídos os sorteios impossíveis, deve existir uma sequência desses perfis que converge para $\sigma$. Denotamos o perfil de ordem $m$ por $\sigma^m$ e a probabilidade de alcançar $h$ sob esse perfil por $P_{\sigma^m}(h)$. Se $\tilde h$ percorre as histórias de $I$, exigimos em todo $I$ que
+\begin{equation}
+ \nu_I(h)=\lim_{m\to\infty}
+ \frac{P_{\sigma^m}(h)}{\sum_{\tilde h\in I}P_{\sigma^m}(\tilde h)}
+ \qquad\text{para todo }h\in I. \label{eq:bayes}
+\end{equation}
+
+\subsection{Medidas de comparação}\label{ap:medidas}
+
+Dado o conjunto de parâmetros $\Theta$, sejam $E=(\sigma,\nu)$ um equilíbrio e $\mathcal E_k(\Theta)$ o conjunto dos pares que satisfazem \eqref{eq:seq} e \eqref{eq:bayes} em $\Gamma_k$. Sob $E$, denotamos a probabilidade por $\mathbb P_E$ e o valor esperado por $\Ex_E$. A disponibilidade média de cada serviço, ponderada pelo desconto social, é $\bar q_j=\sum_{t=1}^T\delta^t q_{jt}/\sum_{t=1}^T\delta^t$, com $q_{1t}=0$ se não houver expansão.
+
+Reunimos os indicadores no vetor $m_k(E)$. Nos dois primeiros termos, $L$ e $H$ após a barra vertical indicam o tipo de projeto cuja probabilidade de aprovação se mede. Assim,
+\[
+ m_k(E)=\Big(\mathbb P_E(x=1\mid L),\mathbb P_E(x=1\mid H),
+ \Ex_E[d_{00}-y_{00}],\Ex_E[\bar q_0],\Ex_E[\bar q_1],
+ \Ex_E[\Ltot_T],\Ex_E[W]\Big).
+\]
+Em $\Gamma_1$, as frequências dos três desvios são $\Ex_E[v_N]$, $\Ex_E[v_Z]$ e $\Ex_E[v_D]$. Já $\Ex_E[a(v_N+v_Z)]$ mede a frequência com que a investigação revela uma classificação indevida ou uma distorção.
+
+Para equilíbrios $E_0$ e $E_1$ dos dois regimes, definimos o conjunto das diferenças $\mathcal D(\Theta)$ por
+\[
+ \mathcal D(\Theta)=\{m_1(E_1)-m_0(E_0)\mid
+ E_1\in\mathcal E_1(\Theta),\ E_0\in\mathcal E_0(\Theta)\}.
+\]
+
+\clearpage
+\section{Como obter as frequências de envio para qualquer probabilidade inicial}\label{ap:suportes}
+
+Este apêndice retoma apenas o jogo reduzido da Seção~\ref{sec:selecao}. Mantemos suas três hipóteses, mas admitimos qualquer $0<p<1$. Em particular, um pedido pode ser atraente para a autoridade mesmo quando os dois tipos o apresentam com a mesma frequência.
+
+Para cada pedido $r$, recorde que $u_r$ e $v_r$ são as probabilidades de envio pelos tipos baixo e alto, $\alpha_r$ é a chance de aprovação e $z_r=(1-p)t_r/[p(1-t_r)]$. Sejam $U_L$ e $U_H$ os maiores ganhos líquidos que cada tipo consegue obter dadas as respostas da autoridade. Como retirar é gratuito, esses ganhos são não negativos. Seja $\mathcal R$ o conjunto dos pedidos que se pretende usar com probabilidade positiva.
+
+\begin{proposicao}[Teste de entrada]\label{prop:entrada}
+As frequências propostas podem ocorrer em um equilíbrio sequencial do jogo reduzido se, e somente se, existirem $U_L,U_H\geq0$ e probabilidades $\alpha_r$ para os pedidos ativos que atendam às condições abaixo.
+
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item Fora de $\mathcal R$, $u_r=v_r=0$. Em $\mathcal R$, $u_r>0$, $v_r\geq0$, $0<\alpha_r\leq1$ e
+\[
+ \alpha_r g_{Lr}-\kappa_r=U_L,\qquad
+ \alpha_r g_{Hr}-\kappa_r\leq U_H .
+\]
+Se $v_r>0$, a segunda relação é uma igualdade.
+\item Para todo pedido ativo, $v_r\leq z_r u_r$. Se $\alpha_r<1$, a igualdade $v_r=z_r u_r$ é obrigatória.
+\item Valem $\sum_r u_r\leq1$ e $\sum_r v_r\leq1$. Se $U_L>0$, a primeira soma é um. Se $U_H>0$, a segunda soma é um.
+\end{enumerate}
+\end{proposicao}
+
+\prova
+Apenas o tipo alto em um pedido implicaria recusa certa, que não paga o custo de instrução. Por isso, o baixo participa de todo pedido ativo. O mesmo custo exclui aprovação com probabilidade zero em um pedido ativo. As condições de ganho e de retirada são, então, necessárias. Por Bayes, $v_r\leq z_r u_r$ equivale a $p_r\leq t_r$. Se a autoridade às vezes recusa e às vezes aprova, precisa estar indiferente. Isso exige a igualdade.
+
+No sentido inverso, atribua o que falta em cada soma à retirada. Em cada pedido usado, calcule $p_r$ pela regra de Bayes. A condição 2 torna a aprovação proposta uma melhor resposta. Em cada pedido ausente, atribua probabilidade um ao tipo alto e recuse. As condições 1 e 3 garantem que cada tipo só escolhe alternativas ótimas. As pequenas probabilidades atribuídas na prova do Teorema~\ref{teo:selecao} asseguram a consistência de todas as crenças, inclusive se o conjunto $\mathcal R$ for vazio.
+\fimprova
+
+O teste reduz a busca a uma lista finita de casos. Para cada pedido, escolhemos se ele é usado, se o tipo alto participa e se a aprovação é certa. Escolhemos também se cada tipo às vezes se retira. Uma vez fixadas essas alternativas, restam igualdades e desigualdades lineares, pois os custos e ganhos são constantes. A união das soluções fornece todas as frequências possíveis, inclusive os empates. Para obter também as reações em pedidos ausentes, admitem-se quaisquer crenças e respostas ótimas que não elevem o ganho de nenhum tipo acima de $U_L$ ou $U_H$, respectivamente. Como os dois tipos podem enviar cada pedido, as razões entre as pequenas probabilidades de envio podem ser escolhidas separadamente para reproduzir essas crenças.
+
+\paragraph{Verificação dos exemplos.}
+O arquivo \texttt{verificar\_resultados\_gerais.py} reconstitui os cálculos das Tabelas~\ref{tab:inversao} e \ref{tab:sancao} com frações exatas. Também verifica o exemplo do laudo público e as condições de manutenção em conjuntos finitos de casos. As provas do texto independem dessas verificações.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem[Brasil(2000)]{lrf}
+Brasil (2000). \href{https://www2.camara.leg.br/legin/fed/leicom/2000/leicomplementar-101-4-maio-2000-351480-normaatualizada-pl.html}{\textit{Lei Complementar nº 101, de 4 de maio de 2000}}. Estabelece normas de finanças públicas voltadas para a responsabilidade na gestão fiscal e dá outras providências. Brasília, DF. Texto atualizado da Câmara dos Deputados.
+
+\bibitem[Harsanyi(1967)]{harsanyi}
+Harsanyi, John C. (1967). Games with incomplete information played by “Bayesian” players, I--III. Part I. The basic model. \textit{Management Science}, 14(3), 159--182. \href{https://doi.org/10.1287/mnsc.14.3.159}{doi.org/10.1287/mnsc.14.3.159}.
+
+\bibitem[Karlin e Peres(2017)]{karlin}
+Karlin, Anna R. e Peres, Yuval (2017). \href{https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf}{\textit{Game Theory, Alive}}. Providence, RI, American Mathematical Society.
+
+\bibitem[Kreps e Wilson(1982)]{kreps}
+Kreps, David M. e Wilson, Robert (1982). Sequential equilibria. \textit{Econometrica}, 50(4), 863--894. \href{https://doi.org/10.2307/1912767}{doi.org/10.2307/1912767}.
+
+\bibitem[Kuhn(1953)]{kuhn}
+Kuhn, Harold W. (1953). Extensive games and the problem of information. Em H.~W. Kuhn e A.~W. Tucker (orgs.), \textit{Contributions to the Theory of Games}, v.~II, p.~193--216. Princeton University Press. \href{https://doi.org/10.1515/9781400881970-012}{doi.org/10.1515/9781400881970-012}.
+
+\bibitem[Lindley(1952)]{lindley}
+Lindley, D.~V. (1952). The theory of queues with a single server. \textit{Proceedings of the Cambridge Philosophical Society}, 48(2), 277--289. \href{https://doi.org/10.1017/S0305004100027638}{doi.org/10.1017/S0305004100027638}.
+
+\bibitem[Nota de cálculo(2026)]{solucao}
+Nota de cálculo (2026). \textit{Quando a expansão é aprovada?} Solução do jogo para o exemplo do Apêndice~\ref{ap:exemplo}. Material suplementar, 7~p. Arquivo \texttt{PLP\_solucao\_teoria\_dos\_jogos.pdf}.
+
+\bibitem[PLP(2026)]{minuta}
+PLP (2026). \textit{Projeto de Lei Complementar sobre sustentabilidade fiscal-operacional}. Minuta de alteração da Lei Complementar nº 101/2000. Documento de trabalho sem numeração, arts.~1º a 6º e justificação. Arquivo \texttt{PLP\_manutencao\_obrigatoria.odt}.
+
+\bibitem[Spence(1973)]{spence}
+Spence, Michael (1973). Job market signaling. \textit{The Quarterly Journal of Economics}, 87(3), 355--374. \href{https://doi.org/10.2307/1882010}{doi.org/10.2307/1882010}.
+
+\bibitem[Townsend(1979)]{townsend}
+Townsend, Robert M. (1979). Optimal contracts and competitive markets with costly state verification. \textit{Journal of Economic Theory}, 21(2), 265--293. \href{https://doi.org/10.1016/0022-0531(79)90031-0}{doi.org/10.1016/0022-0531(79)90031-0}.
+\bibitem[Wolitzky(2024)]{wolitzky}
+Wolitzky, Alexander (2024). \href{https://ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_lecture_3_signaling.pdf}{\textit{Lecture 3. Signaling games}}. 14.126 Game Theory, Massachusetts Institute of Technology, MIT OpenCourseWare, primavera de 2024, p.~1--9.
+\end{thebibliography}
+\end{document}
