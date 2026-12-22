@@ -49,4 +49,7 @@ A minuta separa duas decisões. Para substituir um ônibus, a prefeitura compara
 
 Os [arquivos LaTeX e programas em Python](docs/estudos/README.md) permitem reproduzir os cálculos. Para validar a ficha e o texto segundo o modelo do [Catálogo Legislativo Brasil](https://tmureebe.github.io/catalogo-legislativo-brasil/), execute `python3 validar.py` na raiz do repositório.
 
-**Licença** — A [Apache 2.0](LICENSE) cobre o modelo e sua infraestrutura. A licença específica da minuta e dos estudos permanece a definir.
+## Licença
+
+- **Textos:** A minuta, sua justificação, este README e os estudos estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (tmureebe), inclua o link para a licença e indique se fez mudanças.
+- **Código e modelo:** O modelo do repositório e sua infraestrutura (código, esquema, guia de uso e exemplos), bem como os programas em Python dos estudos, seguem a licença [Apache 2.0](LICENSE).
