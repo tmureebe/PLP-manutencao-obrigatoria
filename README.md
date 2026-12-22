@@ -10,7 +10,7 @@ Altera a Lei Complementar nº 101, de 4 de maio de 2000, para disciplinar a aval
 
 | Campo | Informação |
 | --- | --- |
-| Autoria | tmureebe |
+| Autoria | Thiago M Carrijo |
 | Tema | Finanças públicas |
 | Tipo | Projeto de lei complementar |
 | Esfera | Federal |
@@ -51,5 +51,5 @@ Os [arquivos LaTeX e programas em Python](docs/estudos/README.md) permitem repro
 
 ## Licença
 
-- **Textos:** A minuta, sua justificação, este README e os estudos estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (tmureebe), inclua o link para a licença e indique se fez mudanças.
+- **Textos:** A minuta, sua justificação, este README e os estudos estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt). Você pode copiar, divulgar e adaptar, inclusive para apresentar a proposta, desde que cite a autoria (Thiago M Carrijo), inclua o link para a licença e indique se fez mudanças.
 - **Código e modelo:** O modelo do repositório e sua infraestrutura (código, esquema, guia de uso e exemplos), bem como os programas em Python dos estudos, seguem a licença [Apache 2.0](LICENSE).
